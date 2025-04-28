@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3tajq8emq257"]
+
+[ext_resource type="Script" uid="uid://bm26ugbt3b034" path="res://Objects/Arrows/arrow.gd" id="1_qoee7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7a3wf"]
+size = Vector3(0.4, 0.4, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7a3wf"]
+
+[node name="Arrow" type="Area3D"]
+collision_mask = 6
+script = ExtResource("1_qoee7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0114658, 0.0157615, -0.02179)
+shape = SubResource("BoxShape3D_7a3wf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, -3.67613e-08, -0.248, 0, 0.841, -1.08404e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_7a3wf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

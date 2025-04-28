@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwqj00bjpnf7v"]
+
+[ext_resource type="Script" uid="uid://br5cgclbq76ph" path="res://Objects/Enemy/fsm_move.gd" id="1_3atba"]
+[ext_resource type="Script" uid="uid://cfj503g6o43cy" path="res://Objects/Enemy/enemy.gd" id="1_s4hkw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klyfy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3atba"]
+albedo_color = Color(1, 0.160784, 0.156863, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s4hkw"]
+
+[node name="Enemy" type="CharacterBody3D" groups=["Enemies"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_s4hkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_klyfy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_3atba")
+mesh = SubResource("CapsuleMesh_s4hkw")
+
+[node name="StateMachines" type="Node3D" parent="."]
+
+[node name="fsmMove" type="Node3D" parent="StateMachines"]
+script = ExtResource("1_3atba")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="tmrHurtDuration" type="Timer" parent="Timers"]
+one_shot = true

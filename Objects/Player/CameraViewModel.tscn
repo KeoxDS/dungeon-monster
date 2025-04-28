@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://h5pr2mlpkk5p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23yyd"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_23yyd"]
+
+[sub_resource type="Animation" id="Animation_2n88f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sword/MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.000189482, -0.0784059, -0.0252832)]
+}
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword/MeshInstance3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.164437, -0.00536318, -0.076533)
+
+[sub_resource type="Animation" id="Animation_23yyd"]
+resource_name = "sword_attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sword/MeshInstance3D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.000189482, -0.0784059, -0.0252832), Vector3(-1.37095, -0.405587, 0.373081)]
+}
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword/MeshInstance3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.164437, -0.00536318, -0.076533, 0.1, 1, -0.164, -0.105, -0.147)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_heyqs"]
+_data = {
+&"RESET": SubResource("Animation_2n88f"),
+&"sword_attack": SubResource("Animation_23yyd")
+}
+
+[node name="CameraViewModel" type="Camera3D"]
+cull_mask = 1047554
+fov = 54.0
+
+[node name="Sword" type="Node3D" parent="."]
+transform = Transform3D(0.610709, 0, 0, 0, 0.700978, -0.0491222, 0, 0.043414, 0.793145, 0.370005, -0.0616748, -0.359368)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sword"]
+transform = Transform3D(0.0283489, 0.00812606, -0.0100505, -0.000719113, 0.322513, -2.43138e-05, 0.00222715, 0.000699738, 0.127923, -0.164437, -0.00536318, -0.076533)
+layers = 2
+material_override = SubResource("StandardMaterial3D_23yyd")
+mesh = SubResource("CylinderMesh_23yyd")
+
+[node name="Bow" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bow"]
+
+[node name="AnimAttacks" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_heyqs")
+}

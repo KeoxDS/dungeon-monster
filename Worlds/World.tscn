@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://ciodnarhsmkqb"]
+
+[ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
+[ext_resource type="PackedScene" uid="uid://d227ppxnolnhk" path="res://AbstractScripts/Controller.tscn" id="2_d11ax"]
+[ext_resource type="PackedScene" uid="uid://bwqj00bjpnf7v" path="res://Objects/Enemy/Enemy.tscn" id="3_8djc0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d11ax"]
+albedo_color = Color(0.254533, 0.101238, 0.000959306, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d11ax"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8djc0"]
+
+[sub_resource type="Environment" id="Environment_8djc0"]
+
+[node name="World" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.52853, 19.5459)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.696812, 0.717254, 0, 0.717254, 0.696812, -6.04216, 19.7869, 26.7889)
+layers = 3
+
+[node name="Player" parent="." instance=ExtResource("1_osawv")]
+transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, 0, 3.28475, -1.70798)
+
+[node name="Controller" parent="." instance=ExtResource("2_d11ax")]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment" groups=["Terrain"]]
+transform = Transform3D(19.1637, 0, 0, 0, 0.389, 0, 0, 0, 18, 0, 0, 0)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/StaticBody3D"]
+material_override = SubResource("StandardMaterial3D_d11ax")
+mesh = SubResource("BoxMesh_d11ax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D"]
+shape = SubResource("BoxShape3D_8djc0")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Environment" groups=["Terrain"]]
+transform = Transform3D(12.7866, 0, 0, 0, -2.17521, 0, 0, 0, 17.6326, 0.744161, 0.153868, 17.7721)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00141023, -0.0223864, 0.000293493)
+material_override = SubResource("StandardMaterial3D_d11ax")
+mesh = SubResource("BoxMesh_d11ax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D2"]
+shape = SubResource("BoxShape3D_8djc0")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Environment" groups=["Terrain"]]
+transform = Transform3D(3.51288, 0, 0, 0, -7.83336, 0, 0, 0, 2.61405, 0.0750593, 3.31891, 2.21386)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/StaticBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00141023, -0.0223864, 0.000293493)
+material_override = SubResource("StandardMaterial3D_d11ax")
+mesh = SubResource("BoxMesh_d11ax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D3"]
+shape = SubResource("BoxShape3D_8djc0")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("3_8djc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38444, 6.69346)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8djc0")
