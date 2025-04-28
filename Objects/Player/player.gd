@@ -10,6 +10,9 @@ var hp
 @onready var camera_view_model: Camera3D = $Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel
 @onready var viewmodel_viewport: SubViewport = $Head/Camera3D/SubViewportContainer/SubViewport
 @onready var lbl_hp: Label = $HUD/lblHP
+@onready var fsm_move: Node3D = $StateMachines/fsmMove
+@onready var fsm_attack: Node3D = $StateMachines/fsmAttack
+@onready var fsm_item: Node3D = $StateMachines/fsmItem
 
 func _ready():
 	hp = HP
@@ -30,6 +33,7 @@ func take_damage(damage, knockback_direction):
 	hp -= damage
 	lbl_hp.text = "HP:" + str(hp) #update hp label
 	velocity = knockback_direction * 15
+	fsm_move.set_state(fsm_move.states.hurt)
 	if hp<= 0:
 		die()
 

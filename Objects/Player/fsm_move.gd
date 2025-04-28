@@ -11,12 +11,17 @@ var air_lerp_speed = 3.0
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity") # Get the gravity from the project settings to be synced with RigidBody nodes.
 var direction = Vector3.ZERO
 var input_dir = Vector2(0,0)
+## Imports
+@onready var tmr_hurt_duration: Timer = $"../../Timers/tmrHurtDuration"
+@onready var pnl_hurt: Panel = $"../../HUD/pnlHurt"
+
 
 func _ready() -> void:
 	add_state("idle")
 	add_state("walk")
 	add_state("sprint")
 	add_state("jump")
+	add_state("hurt")
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
@@ -74,7 +79,10 @@ func _get_transition(delta):
 					else:
 						return states.walk
 				else:
-					return states.idle 
+					return states.idle
+		states.hurt:
+			if tmr_hurt_duration.is_stopped():
+				return states.idle
 
 func _enter_state(new_state,old_state):
 	match new_state:
@@ -88,3 +96,11 @@ func _enter_state(new_state,old_state):
 				speed_crt = SPEED_SPRINT
 		states.jump:
 			parent.velocity.y = JUMP_HEIGHT
+		states.hurt:
+			tmr_hurt_duration.start(0.2)
+			pnl_hurt.visible = true
+
+
+func _on_tmr_hurt_duration_timeout() -> void:
+	pnl_hurt.visible = false
+	pass # Replace with function body.

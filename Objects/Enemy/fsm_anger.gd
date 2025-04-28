@@ -17,4 +17,3 @@ func _on_area_detect_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		set_state(states.angered)
 		target  = body
-		print("PLAYER")

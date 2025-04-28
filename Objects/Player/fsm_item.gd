@@ -12,16 +12,13 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("wpn_melee"):
 		set_state(states.melee)
-		print("MELEE")
 		
 	if Input.is_action_just_pressed("wpn_ranged"):
 		set_state(states.ranged)
-		print("RANGED")
 
 func hide_all_weapons():
 	for wpn in weapons:
 		wpn.visible = false
-		print(wpn)
 
 func _enter_state(new_state,old_state):
 	match new_state:
