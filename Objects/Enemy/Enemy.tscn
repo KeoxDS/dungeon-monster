@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bwqj00bjpnf7v"]
+[gd_scene load_steps=9 format=3 uid="uid://bwqj00bjpnf7v"]
 
 [ext_resource type="Script" uid="uid://br5cgclbq76ph" path="res://Objects/Enemy/fsm_move.gd" id="1_3atba"]
 [ext_resource type="Script" uid="uid://cfj503g6o43cy" path="res://Objects/Enemy/enemy.gd" id="1_s4hkw"]
+[ext_resource type="Script" uid="uid://d2jtv3tykpca0" path="res://Objects/Enemy/fsm_anger.gd" id="3_8je80"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klyfy"]
 
@@ -9,6 +10,13 @@
 albedo_color = Color(1, 0.160784, 0.156863, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_s4hkw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s4hkw"]
+radius = 8.88035
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8je80"]
+radius = 0.661338
+height = 1.88442
 
 [node name="Enemy" type="CharacterBody3D" groups=["Enemies"]]
 collision_layer = 4
@@ -27,7 +35,26 @@ mesh = SubResource("CapsuleMesh_s4hkw")
 [node name="fsmMove" type="Node3D" parent="StateMachines"]
 script = ExtResource("1_3atba")
 
+[node name="fsmAnger" type="Node3D" parent="StateMachines"]
+script = ExtResource("3_8je80")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
 [node name="Timers" type="Node" parent="."]
 
 [node name="tmrHurtDuration" type="Timer" parent="Timers"]
 one_shot = true
+
+[node name="areaDetect" type="Area3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="areaDetect"]
+shape = SubResource("SphereShape3D_s4hkw")
+
+[node name="areaAttack" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="areaAttack"]
+shape = SubResource("CapsuleShape3D_8je80")
+
+[connection signal="body_entered" from="areaDetect" to="StateMachines/fsmAnger" method="_on_area_detect_body_entered"]
+[connection signal="body_entered" from="areaAttack" to="." method="_on_area_attack_body_entered"]

@@ -21,3 +21,6 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
+
+func take_damage(damage, knockback_direction):
+	velocity = knockback_direction * 20

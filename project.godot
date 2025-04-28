@@ -23,6 +23,7 @@ window/stretch/mode="viewport"
 
 Enemies=""
 Terrain=""
+Player=""
 
 [input]
 

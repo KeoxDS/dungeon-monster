@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemies"):
-		body.take_damage(5)
+		body.take_damage(5, direction)
 		queue_free()
 	if body.is_in_group("Terrain"):
 		queue_free()

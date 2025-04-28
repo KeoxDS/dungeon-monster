@@ -38,16 +38,17 @@ func _enter_state(new_state,old_state):
 					anim_attacks.play("sword_attack")
 					tmr_attack_duration.start(0.05)
 					if rc_melee.is_colliding():
-						deal_damage()
+						deal_melee_damage()
 				fsm_item.states.ranged:
 					shoot()
 				
 			
 		
 
-func deal_damage():
+func deal_melee_damage():
 	var collider = rc_melee.get_collider()
-	collider.take_damage(5)
+	collider.take_damage(5, -parent.camera.global_transform.basis.z.normalized()) #First arg is the damage we deal, second the knockback direction
+	
 
 func _on_anim_attacks_animation_finished(anim_name: StringName) -> void:
 	anim_attacks.play("RESET")
