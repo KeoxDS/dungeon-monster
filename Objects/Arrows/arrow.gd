@@ -5,6 +5,7 @@ var velocity = Vector3.ZERO
 var direction = Vector3()
 var shooter
 func _physics_process(delta: float) -> void:
+	# Despawn the arrow if it's too far from the shooter
 	if global_position.distance_to(shooter.global_position) > 50:
 		queue_free() 
 	
@@ -19,6 +20,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemies"):
+		if [body.fsm_anger.states.idle].has(body.fsm_anger.state):
+			body.fsm_anger.target = shooter
+			body.fsm_anger.set_state(body.fsm_anger.states.angered)
 		body.take_damage(5, direction)
 		queue_free()
 	if body.is_in_group("Terrain"):

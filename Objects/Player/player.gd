@@ -2,13 +2,17 @@ extends CharacterBody3D
 
 ## Mouse
 const MOUSE_SENS = 0.3
+var HP = 100
+var hp
 ## Imports
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var camera_view_model: Camera3D = $Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel
 @onready var viewmodel_viewport: SubViewport = $Head/Camera3D/SubViewportContainer/SubViewport
+@onready var lbl_hp: Label = $HUD/lblHP
 
 func _ready():
+	hp = HP
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Make the cursor not leave the screen
 	viewmodel_viewport.size = DisplayServer.window_get_size()
 
@@ -23,4 +27,11 @@ func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
 
 func take_damage(damage, knockback_direction):
-	velocity = knockback_direction * 20
+	hp -= damage
+	lbl_hp.text = "HP:" + str(hp) #update hp label
+	velocity = knockback_direction * 15
+	if hp<= 0:
+		die()
+
+func die():
+	get_tree().reload_current_scene()

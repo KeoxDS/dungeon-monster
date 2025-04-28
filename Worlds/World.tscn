@@ -27,7 +27,7 @@ transform = Transform3D(1, 0, 0, 0, -0.696812, 0.717254, 0, 0.717254, 0.696812, 
 layers = 3
 
 [node name="Player" parent="." instance=ExtResource("1_osawv")]
-transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, 0, 3.28475, -6.58359)
+transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, 0.0332851, 3.31814, -6.65645)
 
 [node name="Controller" parent="." instance=ExtResource("2_d11ax")]
 
@@ -75,6 +75,12 @@ shape = SubResource("BoxShape3D_8djc0")
 
 [node name="Enemy" parent="Enemies" instance=ExtResource("3_8djc0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38444, 6.69346)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("3_8djc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6629, 2.38444, 5.73315)
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("3_8djc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.20811, 2.38444, 3.62979)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_8djc0")
