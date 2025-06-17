@@ -14,6 +14,7 @@ var hp
 @onready var tmr_shoot_cooldown: Timer = $Timers/tmrShootCooldown
 const FIREBALL = preload("res://Objects/Projectiles/Fireball.tscn")
 const GOLD_COIN = preload("res://Objects/Gold/GoldCoin.tscn")
+@onready var lbl_hp: Label3D = $lblHP
 
 func _ready() -> void:
 	# We create a unique material for each enemy, because if we don't, when we change one enemy's
@@ -42,6 +43,11 @@ func _physics_process(delta: float) -> void:
 		shoot()
 		can_shoot = false
 		tmr_shoot_cooldown.start(1)
+		
+	# Update the hp label
+	lbl_hp.look_at(get_viewport().get_camera_3d().global_position)
+	lbl_hp.rotate_y(deg_to_rad(180))
+	lbl_hp.text = "HP: " + str(hp)
 
 func shoot():
 	var projectile = FIREBALL.instantiate()
@@ -54,7 +60,7 @@ func shoot():
 	
 	
 func _on_area_attack_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("Player") or body.is_in_group("Sentries"):
 		body.take_damage(5,fsm_move.direction, 15)
 	pass # Replace with function body.
 

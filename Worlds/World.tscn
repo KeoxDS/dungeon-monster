@@ -1,12 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://ciodnarhsmkqb"]
+[gd_scene load_steps=14 format=3 uid="uid://ciodnarhsmkqb"]
 
 [ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
 [ext_resource type="Script" uid="uid://b7m38qr2wjq60" path="res://Worlds/world.gd" id="1_ywvb4"]
 [ext_resource type="PackedScene" uid="uid://d227ppxnolnhk" path="res://AbstractScripts/Controller.tscn" id="2_d11ax"]
 [ext_resource type="PackedScene" uid="uid://drnxj5a2cui4d" path="res://Objects/Enemy/Knight.tscn" id="4_p83nl"]
 [ext_resource type="PackedScene" uid="uid://cltiorptpruo2" path="res://Objects/Treasure/Treasure.tscn" id="4_ysegl"]
-[ext_resource type="PackedScene" uid="uid://c2xb38vvhed60" path="res://Objects/Enemy/Mage.tscn" id="5_fc1d8"]
-[ext_resource type="PackedScene" uid="uid://o3mcuyoondms" path="res://Objects/Enemy/Rogue.tscn" id="6_fc1d8"]
 [ext_resource type="PackedScene" uid="uid://c2hkbpdjvey27" path="res://Objects/Traps/Sentry.tscn" id="8_m7av2"]
 [ext_resource type="PackedScene" uid="uid://dmaf3haj066p5" path="res://Objects/Gold/GoldCoin.tscn" id="9_4reng"]
 
@@ -37,8 +35,7 @@ transform = Transform3D(1, 0, 0, 0, -0.696812, 0.717254, 0, 0.717254, 0.696812, 
 layers = 3
 
 [node name="Player" parent="." instance=ExtResource("1_osawv")]
-transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -31.6727, 2.42957, -12.595)
-visible = true
+transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -11.942, 2.42957, -12.595)
 
 [node name="Controller" parent="." instance=ExtResource("2_d11ax")]
 
@@ -230,15 +227,7 @@ shape = SubResource("BoxShape3D_8djc0")
 [node name="Enemies" type="Node3D" parent="."]
 
 [node name="Knight" parent="Enemies" instance=ExtResource("4_p83nl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.3817, 1.86637, 9.1285)
-
-[node name="Mage" parent="Enemies" instance=ExtResource("5_fc1d8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.1622, 2.28208, 9.24176)
-can_shoot = true
-SPEED = 3
-
-[node name="Rogue" parent="Enemies" instance=ExtResource("6_fc1d8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.1464, 1.99045, -11.6158)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.8801, 2.598, -11.9465)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_8djc0")

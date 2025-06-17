@@ -21,7 +21,7 @@ height = 1.43812
 
 [node name="Enemy" type="CharacterBody3D" groups=["Enemies"]]
 collision_layer = 4
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_s4hkw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -59,6 +59,10 @@ shape = SubResource("SphereShape3D_s4hkw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="areaAttack"]
 shape = SubResource("CapsuleShape3D_8je80")
+
+[node name="lblHP" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10793, 0)
+text = "HP: "
 
 [connection signal="timeout" from="Timers/tmrShootCooldown" to="." method="_on_tmr_shoot_cooldown_timeout"]
 [connection signal="body_entered" from="areaDetect" to="StateMachines/fsmAnger" method="_on_area_detect_body_entered"]

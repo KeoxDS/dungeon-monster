@@ -5,7 +5,7 @@ const ARROW = preload("res://Objects/Projectiles/Pellet.tscn")
 var can_shoot = true
 @onready var tmr_shoot_cooldown: Timer = $tmrShootCooldown
 var enemies_in_range = []
-var hp = 150
+var hp = 30
 @onready var lbl_hp: Label3D = $lblHP
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -46,8 +46,12 @@ func _physics_process(delta: float) -> void:
 	lbl_hp.rotate_y(deg_to_rad(180))
 	lbl_hp.text = "HP: " + str(hp)
 	
+	velocity.x = 0
+	velocity.z = 0
+	
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+	
 	move_and_slide()
 
 

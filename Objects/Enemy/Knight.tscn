@@ -3,3 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bwqj00bjpnf7v" path="res://Objects/Enemy/Enemy.tscn" id="1_hbqmb"]
 
 [node name="Knight" instance=ExtResource("1_hbqmb")]
+
+[node name="areaAttack" parent="." index="6"]
+collision_mask = 9

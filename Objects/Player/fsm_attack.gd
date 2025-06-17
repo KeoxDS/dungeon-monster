@@ -8,6 +8,15 @@ extends "res://AbstractScripts/state_machine.gd"
 const ARROW = preload("res://Objects/Projectiles/Arrow.tscn")
 var melee_range_enemies = []
 const SENTRY = preload("res://Objects/Traps/Sentry.tscn")
+var looked_at_sentry
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("act_manage_sentry"):
+		rc_melee.force_raycast_update()
+		if rc_melee.is_colliding():
+			var collider = rc_melee.get_collider()
+			if collider.is_in_group("Sentries"):
+				parent.controller.fsm_menus.set_state(parent.controller.fsm_menus.states.sentrying)
+				looked_at_sentry = collider
 func _ready() -> void:
 	add_state("idle")
 	add_state("attack")
@@ -49,7 +58,9 @@ func _enter_state(new_state,old_state):
 						shoot()
 						tmr_shoot_cooldown.start(fsm_item.bow_speed)
 				fsm_item.states.place_sentry:
-					place_sentry()
+					if parent.sentries > 0:
+						place_sentry()
+						parent.sentries -=1
 				
 			
 func melee_sweep():

@@ -41,10 +41,11 @@ layout_mode = 2
 layout_mode = 2
 text = "Swords:"
 
-[node name="btnBuy" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
+[node name="btnBuySword1" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
 layout_mode = 2
+price = 1
 
-[node name="btnBuy2" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
+[node name="btnBuySword2" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
 layout_mode = 2
 disabled = true
 item_tier = 1
@@ -56,15 +57,16 @@ layout_mode = 2
 layout_mode = 2
 text = "Bows:"
 
-[node name="btnBuy" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
+[node name="btnBuyBow1" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
 layout_mode = 2
 item_type = 1
+price = 1
 damage = 10.0
 speed = 0.03
 knockback = 15.0
 projectile_speed = 60.0
 
-[node name="btnBuy2" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
+[node name="btnBuyBow2" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
 layout_mode = 2
 disabled = true
 item_tier = 1
@@ -81,7 +83,5 @@ text = "Traps"
 layout_mode = 2
 text = "Buy 1 Turret: 200 gold"
 
-[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer3"]
-layout_mode = 2
-disabled = true
-text = "Buy Copper Bow: 1000 gold"
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/btnBuySword1" to="." method="_on_btn_buy_sword_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/btnBuyBow1" to="." method="_on_btn_buy_bow_1_pressed"]

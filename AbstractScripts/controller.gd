@@ -12,10 +12,3 @@ var is_shopping = false
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("dbg_restart"):
 		get_tree().reload_current_scene()
-	if Input.is_action_just_pressed("act_shop"):
-		toggle_shop()
-	
-
-func toggle_shop():
-	shop_menu.visible = not shop_menu.visible
-	get_tree().paused = not get_tree().paused

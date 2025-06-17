@@ -5,6 +5,8 @@ const MOUSE_SENS = 0.3
 var HP = 100
 var hp
 var gold = 0
+var sentries = 1
+
 ## Imports
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -12,12 +14,14 @@ var gold = 0
 @onready var viewmodel_viewport: SubViewport = $Head/Camera3D/SubViewportContainer/SubViewport
 @onready var lbl_hp: Label = %lblHP
 @onready var lbl_treasure_hp: Label = %lblTreasureHP
+@onready var lbl_sentries: Label = %lblSentries
+@onready var lbl_gold: Label = %lblGold
 
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_attack: Node3D = $StateMachines/fsmAttack
 @onready var fsm_item: Node3D = $StateMachines/fsmItem
 @onready var world: Node3D = $".."
-@onready var lbl_gold: Label = %lblGold
+@onready var controller: Node = $"../Controller"
 
 func _ready():
 	hp = HP
@@ -35,6 +39,7 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
 	lbl_treasure_hp.text = "Treasure Left: " + str(world.treasure.hp)
+	lbl_sentries.text = "Sentries: " + str(sentries)
 	
 func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
