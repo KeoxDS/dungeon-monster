@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnl0gepub5ixr"]
+
+[ext_resource type="Script" uid="uid://csgpqucuwe6lr" path="res://Objects/Spawner/spawner.gd" id="1_o1tfr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p85kq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p85kq"]
+material = SubResource("StandardMaterial3D_p85kq")
+
+[node name="Spawner" type="Node3D" groups=["Spawners"]]
+script = ExtResource("1_o1tfr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.95, 0, 0, 0, 0.0638168, 0, 0, 0, 1.95, 0, 0, 0)
+mesh = SubResource("BoxMesh_p85kq")

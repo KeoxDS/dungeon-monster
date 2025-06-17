@@ -11,7 +11,6 @@ func _ready() -> void:
 	call_deferred("set_state", states.treasure_seeking)
 
 func _get_transition(delta):
-	print(state)
 	match state:
 		states.angered:
 			if !is_instance_valid(target):

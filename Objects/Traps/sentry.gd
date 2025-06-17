@@ -5,11 +5,13 @@ const ARROW = preload("res://Objects/Projectiles/Pellet.tscn")
 var can_shoot = true
 @onready var tmr_shoot_cooldown: Timer = $tmrShootCooldown
 var enemies_in_range = []
-var hp = 30
+var HP = 30
+var hp 
 @onready var lbl_hp: Label3D = $lblHP
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
+	hp = HP
 	print("Sentry" + str(global_position))
 
 func take_damage(damage, knockback_direction, knockback_strength):

@@ -7,8 +7,29 @@ var is_shopping = false
 @onready var fsm_menus: Node = $fsmMenus
 @onready var world: Node3D = $".."
 @onready var player: CharacterBody3D = $"../Player"
+@onready var lbl_ready: Label = $lblReady
 
+var wave_active: bool = false
+var wave_timer: float = 0.0
+var wave1_duration: float = 5
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("dbg_restart"):
 		get_tree().reload_current_scene()
+	if Input.is_action_just_pressed("act_ready"):
+		start_wave()
+
+func start_wave():
+	lbl_ready.visible = false
+	wave_active = true
+	get_tree().call_group("Spawners", "start_wave")
+
+
+
+func _process(delta: float) -> void:
+	if not wave_active:
+		return
+	if wave_timer >= wave1_duration:
+		return
+	wave_timer += delta
+	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://burhgv5vbo70e"]
+[gd_scene load_steps=16 format=3 uid="uid://burhgv5vbo70e"]
 
 [ext_resource type="Script" uid="uid://gi6612a77h1t" path="res://Objects/Player/player.gd" id="1_oansn"]
 [ext_resource type="Script" uid="uid://c3r7td6r81iji" path="res://Objects/Player/fsm_move.gd" id="1_we6tp"]
@@ -78,9 +78,6 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b0me6"]
 size = Vector3(2, 0.281616, 2.39697)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0me6"]
-bg_color = Color(0.882353, 0.0941176, 0.12549, 0.188235)
 
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
 collision_mask = 14
@@ -223,15 +220,26 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Sentries: 0"
 
-[node name="pnlHurt" type="Panel" parent="HUD"]
-visible = false
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD"]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_b0me6")
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="lblTimer" type="Label" parent="HUD/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Time Elapsed: "
+
+[node name="lblWaveDuration" type="Label" parent="HUD/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Wave Duration:"
 
 [connection signal="animation_finished" from="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/AnimAttacks" to="StateMachines/fsmAttack" method="_on_anim_attacks_animation_finished"]
 [connection signal="body_entered" from="Head/areaMelee" to="StateMachines/fsmAttack" method="_on_area_melee_body_entered"]

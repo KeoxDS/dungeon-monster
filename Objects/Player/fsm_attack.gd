@@ -9,6 +9,7 @@ const ARROW = preload("res://Objects/Projectiles/Arrow.tscn")
 var melee_range_enemies = []
 const SENTRY = preload("res://Objects/Traps/Sentry.tscn")
 var looked_at_sentry
+
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("act_manage_sentry"):
 		rc_melee.force_raycast_update()
@@ -17,6 +18,7 @@ func _input(event: InputEvent) -> void:
 			if collider.is_in_group("Sentries"):
 				parent.controller.fsm_menus.set_state(parent.controller.fsm_menus.states.sentrying)
 				looked_at_sentry = collider
+
 func _ready() -> void:
 	add_state("idle")
 	add_state("attack")
@@ -59,8 +61,13 @@ func _enter_state(new_state,old_state):
 						tmr_shoot_cooldown.start(fsm_item.bow_speed)
 				fsm_item.states.place_sentry:
 					if parent.sentries > 0:
-						place_sentry()
+						place_sentry(false)
 						parent.sentries -=1
+				fsm_item.states.move_sentry:
+					if parent.sentries > 0:
+						place_sentry(true)
+						parent.sentries -=1
+					
 				
 			
 func melee_sweep():
@@ -68,10 +75,14 @@ func melee_sweep():
 		enemy.take_damage(fsm_item.sword_damage,-parent.camera.global_transform.basis.z.normalized(), fsm_item.sword_knockback) #First arg is the damage we deal, second the knockback direction)
 	pass
 
-func place_sentry():
+func place_sentry(is_moved):
+	
 	var sentry = SENTRY.instantiate()
 	parent.get_parent().add_child(sentry)
 	sentry.global_position = parent.global_position
+	if is_moved:
+		sentry.hp = fsm_item.moved_sentry_hp
+		fsm_item.set_state(fsm_item.states.melee)
 	print(sentry.global_position)
 
 func _on_anim_attacks_animation_finished(anim_name: StringName) -> void:

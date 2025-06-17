@@ -16,6 +16,8 @@ var sentries = 1
 @onready var lbl_treasure_hp: Label = %lblTreasureHP
 @onready var lbl_sentries: Label = %lblSentries
 @onready var lbl_gold: Label = %lblGold
+@onready var lbl_timer: Label = %lblTimer
+@onready var lbl_wave_duration: Label = %lblWaveDuration
 
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_attack: Node3D = $StateMachines/fsmAttack
@@ -40,7 +42,8 @@ func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
 	lbl_treasure_hp.text = "Treasure Left: " + str(world.treasure.hp)
 	lbl_sentries.text = "Sentries: " + str(sentries)
-	
+	lbl_timer.text = "Time: " + str(int(controller.wave_timer))
+	lbl_wave_duration.text = "Wave Duration: " + str(controller.wave1_duration)
 func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
 	lbl_hp.text = "HP:" + str(hp) #update hp label

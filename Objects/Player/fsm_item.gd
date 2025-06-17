@@ -17,11 +17,12 @@ const wood = preload("res://Assets/Materials/mat_wooden.tres")
 const stone = preload("res://Assets/Materials/mat_stone.tres")
 const copper = preload("res://Assets/Materials/mat_copper.tres")
 
-
+var moved_sentry_hp :int
 func _ready() -> void:
 	add_state("melee")
 	add_state("ranged")
 	add_state("place_sentry")
+	add_state("move_sentry")
 	call_deferred("set_state", states.melee)
 	#sword.get_node("MeshInstance3D").material_override = MAT_COPPER
 
@@ -29,21 +30,23 @@ func buy_new_tier(weapon :String, material :String):
 	self[weapon].get_node("MeshInstance3D").material_override = self[material]
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("wpn_melee"):
-		set_state(states.melee)
+	if ![states.move_sentry].has(state):
+		if Input.is_action_just_pressed("wpn_melee"):
+			set_state(states.melee)
+			
+		if Input.is_action_just_pressed("wpn_ranged"):
+			set_state(states.ranged)
 		
-	if Input.is_action_just_pressed("wpn_ranged"):
-		set_state(states.ranged)
-	
-	if Input.is_action_just_pressed("wpn_sentry"):
-		if parent.sentries > 0:
-			set_state(states.place_sentry)
+		if Input.is_action_just_pressed("wpn_sentry"):
+			if parent.sentries > 0:
+				set_state(states.place_sentry)
 
 func _get_transition(delta):
 	match state:
 		states.place_sentry:
 			if parent.sentries <= 0:
 				return states.melee
+
 
 func hide_all_weapons():
 	for wpn in weapons:
@@ -58,5 +61,8 @@ func _enter_state(new_state,old_state):
 			hide_all_weapons()
 			bow.visible = true
 		states.place_sentry:
+			hide_all_weapons()
+			sentry.visible = true
+		states.move_sentry:
 			hide_all_weapons()
 			sentry.visible = true

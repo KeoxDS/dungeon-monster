@@ -1,10 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://ciodnarhsmkqb"]
+[gd_scene load_steps=21 format=3 uid="uid://ciodnarhsmkqb"]
 
 [ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
 [ext_resource type="Script" uid="uid://b7m38qr2wjq60" path="res://Worlds/world.gd" id="1_ywvb4"]
 [ext_resource type="PackedScene" uid="uid://d227ppxnolnhk" path="res://AbstractScripts/Controller.tscn" id="2_d11ax"]
 [ext_resource type="PackedScene" uid="uid://drnxj5a2cui4d" path="res://Objects/Enemy/Knight.tscn" id="4_p83nl"]
 [ext_resource type="PackedScene" uid="uid://cltiorptpruo2" path="res://Objects/Treasure/Treasure.tscn" id="4_ysegl"]
+[ext_resource type="PackedScene" uid="uid://c2xb38vvhed60" path="res://Objects/Enemy/Mage.tscn" id="5_fc1d8"]
+[ext_resource type="PackedScene" uid="uid://o3mcuyoondms" path="res://Objects/Enemy/Rogue.tscn" id="6_fc1d8"]
+[ext_resource type="PackedScene" uid="uid://dnl0gepub5ixr" path="res://Objects/Spawner/Spawner.tscn" id="7_fc1d8"]
+[ext_resource type="Script" uid="uid://bwnbqkplgi5qi" path="res://Objects/Spawner/SpawnEvent.gd" id="8_4reng"]
 [ext_resource type="PackedScene" uid="uid://c2hkbpdjvey27" path="res://Objects/Traps/Sentry.tscn" id="8_m7av2"]
 [ext_resource type="PackedScene" uid="uid://dmaf3haj066p5" path="res://Objects/Gold/GoldCoin.tscn" id="9_4reng"]
 
@@ -24,6 +28,24 @@ size = Vector3(0.0629331, 18.0229, 1.00098)
 
 [sub_resource type="Environment" id="Environment_8djc0"]
 
+[sub_resource type="Resource" id="Resource_esbd5"]
+script = ExtResource("8_4reng")
+time_stamp = 0.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_sp2ln"]
+script = ExtResource("8_4reng")
+time_stamp = 3.0
+enemy_scene = ExtResource("5_fc1d8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_eqiri"]
+script = ExtResource("8_4reng")
+time_stamp = 6.0
+enemy_scene = ExtResource("6_fc1d8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
 [node name="World" type="Node3D"]
 script = ExtResource("1_ywvb4")
 
@@ -38,6 +60,7 @@ layers = 3
 transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -11.942, 2.42957, -12.595)
 
 [node name="Controller" parent="." instance=ExtResource("2_d11ax")]
+unique_name_in_owner = true
 
 [node name="Environment" type="Node3D" parent="."]
 
@@ -226,9 +249,6 @@ shape = SubResource("BoxShape3D_8djc0")
 
 [node name="Enemies" type="Node3D" parent="."]
 
-[node name="Knight" parent="Enemies" instance=ExtResource("4_p83nl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.8801, 2.598, -11.9465)
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_8djc0")
 
@@ -246,3 +266,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.9606, 0.703526, -10.8677)
 
 [node name="GoldCoin" parent="." instance=ExtResource("9_4reng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4413, 1.15932, -11.3387)
+
+[node name="Spawners" type="Node3D" parent="."]
+
+[node name="Spawner" parent="Spawners" instance=ExtResource("7_fc1d8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7879, 4.50847, -9.30049)
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_esbd5"), SubResource("Resource_sp2ln"), SubResource("Resource_eqiri")])
