@@ -34,10 +34,10 @@ func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
 	lbl_treasure_hp.text = "Treasure Left: " + str(world.treasure.hp)
 
-func take_damage(damage, knockback_direction):
+func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
 	lbl_hp.text = "HP:" + str(hp) #update hp label
-	velocity = knockback_direction * 15
+	velocity = knockback_direction * knockback_strength
 	fsm_move.set_state(fsm_move.states.hurt)
 	if hp<= 0:
 		die()

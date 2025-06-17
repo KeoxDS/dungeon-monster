@@ -20,10 +20,10 @@ func _ready() -> void:
 	mesh_instance.material_override = unique_material # Assign the unique material to this enemy's mesh
 	hp = HP
 
-func take_damage(damage, knockback_direction):
+func take_damage(damage, knockback_direction, knockback_strength):
 	fsm_move.set_state(fsm_move.states.hurt)
 	hp -= damage
-	velocity = knockback_direction * 15
+	velocity = knockback_direction * knockback_strength
 	if hp <= 0:
 		queue_free()
 
@@ -47,7 +47,7 @@ func shoot():
 	
 func _on_area_attack_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
-		body.take_damage(5,fsm_move.direction)
+		body.take_damage(5,fsm_move.direction, 15)
 	pass # Replace with function body.
 
 

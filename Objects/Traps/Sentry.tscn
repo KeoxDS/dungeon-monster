@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2hkbpdjvey27"]
+
+[ext_resource type="Script" uid="uid://b2avjmvoaenff" path="res://Objects/Traps/sentry.gd" id="1_tr3xy"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tr3xy"]
+top_radius = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n26cx"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.59
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n26cx"]
+height = 0.860504
+radius = 0.274902
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tr3xy"]
+height = 4.12579
+radius = 14.7163
+
+[node name="Sentry" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_tr3xy")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.436919, 0)
+
+[node name="Head" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(-0.53, 4.63341e-08, -2.02533e-15, 0, -2.3167e-08, -0.53, -4.63341e-08, -0.53, 2.3167e-08, 0.0109951, 0.439137, -0.346913)
+mesh = SubResource("CylinderMesh_tr3xy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_n26cx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.164841, 0)
+shape = SubResource("CylinderShape3D_n26cx")
+
+[node name="tmrShootCooldown" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="areaDetect" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="areaDetect"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56259, 0)
+shape = SubResource("CylinderShape3D_tr3xy")
+
+[node name="lblHP" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.00122, 0)
+text = "HP:"
+
+[connection signal="body_entered" from="areaDetect" to="." method="_on_area_detect_body_entered"]
+[connection signal="body_exited" from="areaDetect" to="." method="_on_area_detect_body_exited"]

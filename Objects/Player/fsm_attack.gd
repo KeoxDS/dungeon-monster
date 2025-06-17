@@ -47,7 +47,7 @@ func _enter_state(new_state,old_state):
 			
 func melee_sweep():
 	for enemy in melee_range_enemies:
-		enemy.take_damage(5,-parent.camera.global_transform.basis.z.normalized()) #First arg is the damage we deal, second the knockback direction)
+		enemy.take_damage(5,-parent.camera.global_transform.basis.z.normalized(), 15) #First arg is the damage we deal, second the knockback direction)
 	pass
 
 #func deal_melee_damage():
