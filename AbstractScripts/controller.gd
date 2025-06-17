@@ -5,6 +5,9 @@ extends Node
 var is_paused = false
 var is_shopping = false
 @onready var fsm_menus: Node = $fsmMenus
+@onready var world: Node3D = $".."
+@onready var player: CharacterBody3D = $"../Player"
+
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("dbg_restart"):

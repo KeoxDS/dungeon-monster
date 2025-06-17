@@ -7,6 +7,7 @@ extends "res://AbstractScripts/state_machine.gd"
 var sword_damage = 5
 var sword_speed = 0.2
 var sword_knockback = 5
+
 var bow_speed = 0.4
 var arrow_damage = 5
 var arrow_speed = 30

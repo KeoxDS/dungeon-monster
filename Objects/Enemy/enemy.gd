@@ -13,6 +13,8 @@ var hp
 @onready var world: Node3D = $"../.."
 @onready var tmr_shoot_cooldown: Timer = $Timers/tmrShootCooldown
 const FIREBALL = preload("res://Objects/Projectiles/Fireball.tscn")
+const GOLD_COIN = preload("res://Objects/Gold/GoldCoin.tscn")
+
 func _ready() -> void:
 	# We create a unique material for each enemy, because if we don't, when we change one enemy's
 	# color (like when an enemy is hurt) all enemies with the same material will change color.
@@ -25,7 +27,13 @@ func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
 	velocity = knockback_direction * knockback_strength
 	if hp <= 0:
-		queue_free()
+		die()
+
+func die():
+	var coin = GOLD_COIN.instantiate()
+	get_parent().add_child(coin)
+	coin.global_position = global_position
+	queue_free()
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20:

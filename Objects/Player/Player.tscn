@@ -130,6 +130,10 @@ render_target_update_mode = 4
 cull_mask = 1047554
 fov = 54.0
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
+transform = Transform3D(0.928732, 0, -0.370752, 0, 1, 0, 0.370752, 0, 0.928732, -0.0543466, 0, 0.0107053)
+layers = 2
+
 [node name="Sword" type="Node3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
 transform = Transform3D(0.610709, 0, 0, 0, 0.700978, -0.0491222, 0, 0.043414, 0.793145, 0.370005, -0.0616748, -0.359368)
 
@@ -140,6 +144,7 @@ material_override = SubResource("StandardMaterial3D_23yyd")
 mesh = SubResource("CylinderMesh_23yyd")
 
 [node name="Bow" type="Node3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Bow"]
 transform = Transform3D(0.0266643, 0.134255, 0.987949, -0.00110311, 3.2452, -0.0408719, -1.71022, 0, 0.0154297, 0.288351, -0.0705393, -0.406093)
@@ -148,6 +153,7 @@ mesh = SubResource("TextMesh_b0me6")
 
 [node name="Sentry" type="Node3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
 transform = Transform3D(-0.0530233, -0.0081137, 0.320543, -0.0491598, 0.32126, 0, -0.316855, -0.0484856, -0.0536405, 0.046, -0.236, -0.407)
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Sentry"]
 transform = Transform3D(-0.53, 4.63341e-08, -2.02533e-15, 0, -2.3167e-08, -0.53, -4.63341e-08, -0.53, 2.3167e-08, 0.0109951, 0.439137, -0.346913)
@@ -206,6 +212,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "HP:100"
+
+[node name="lblGold" type="Label" parent="HUD/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Gold: 0"
 
 [node name="pnlHurt" type="Panel" parent="HUD"]
 visible = false

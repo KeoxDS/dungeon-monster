@@ -1,16 +1,32 @@
 extends Button
+@onready var shop_menu: Control = $"../../.."
 
-@export var price :int
-enum Items {sword, bow, sentry}
-@export var item_type :Items
 enum Tiers {stone, copper}
 @export var item_tier :Tiers
+enum Items {sword, bow, sentry}
+@export var item_type :Items
+@export var price :int
+
+@export var damage: float
+@export var speed: float
+@export var knockback: float
+@export var projectile_speed: float
 
 func _ready() -> void:
 	var item_name = (Items.find_key(item_type))
 	var tier_name = (Tiers.find_key(item_tier))
 	text = "Buy " + tier_name + " " + item_name + ": " + str(price) + " Gold"
 
-
 func _on_pressed() -> void:
-	pass # Replace with function body.
+	disabled = true
+	var player = shop_menu.controller.player
+	match item_type:
+		Items.sword:
+			player.fsm_item.sword_damage = damage
+			player.fsm_item.sword_speed = speed
+			player.fsm_item.sword_knockback = knockback
+		Items.bow:
+			player.fsm_item.arrow_damage = damage
+			player.fsm_item.bow_speed = speed
+			player.fsm_item.arrow_speed = projectile_speed
+			player.fsm_item.arrow_knockback = knockback

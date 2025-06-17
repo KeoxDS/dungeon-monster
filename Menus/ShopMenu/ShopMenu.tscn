@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://ha4hrhwxptxw"]
+[gd_scene load_steps=3 format=3 uid="uid://ha4hrhwxptxw"]
 
-[ext_resource type="Script" uid="uid://bhhksxn2uidgo" path="res://Menus/ShopMenu/btn_buy.gd" id="1_oni33"]
+[ext_resource type="Script" uid="uid://bogp0hq57ejs2" path="res://Menus/ShopMenu/shop_menu.gd" id="1_7mclt"]
+[ext_resource type="PackedScene" uid="uid://ciy3hysgrdfes" path="res://Menus/ShopMenu/btn_buy.tscn" id="2_7mclt"]
 
 [node name="ShopMenu" type="Control"]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_7mclt")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -39,14 +41,13 @@ layout_mode = 2
 layout_mode = 2
 text = "Swords:"
 
-[node name="btnBuy" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="btnBuy" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
 layout_mode = 2
-text = "Buy Stone Sword"
-script = ExtResource("1_oni33")
 
-[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="btnBuy2" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_7mclt")]
 layout_mode = 2
-text = "BUY COPPER SWORD"
+disabled = true
+item_tier = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
 layout_mode = 2
@@ -55,14 +56,19 @@ layout_mode = 2
 layout_mode = 2
 text = "Bows:"
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2"]
+[node name="btnBuy" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
 layout_mode = 2
-text = "Buy Stone Bow: 200 gold"
+item_type = 1
+damage = 10.0
+speed = 0.03
+knockback = 15.0
+projectile_speed = 60.0
 
-[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer2"]
+[node name="btnBuy2" parent="HBoxContainer/VBoxContainer2" instance=ExtResource("2_7mclt")]
 layout_mode = 2
 disabled = true
-text = "Buy Copper Bow: 1000 gold"
+item_tier = 1
+item_type = 1
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer"]
 layout_mode = 2
