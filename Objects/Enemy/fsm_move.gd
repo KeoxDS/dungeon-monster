@@ -2,9 +2,6 @@ extends "res://AbstractScripts/state_machine.gd"
 
 ## Speeds
 var speed = 5.0
-const SPEED_WALK = 5.0
-const SPEED_SPRINT = 9.0
-const JUMP_HEIGHT = 5.0
 ## Physics
 var FRICTION = 200
 var friction
@@ -22,21 +19,20 @@ var default_color
 
 func _ready() -> void:
 	friction = FRICTION
+	speed = parent.SPEED
 	default_color = mesh_instance.material_override.albedo_color
 	add_state("idle")
 	add_state("walk")
-	add_state("sprint")
-	add_state("jump")
 	add_state("hurt")
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
-	
-	if [fsm_anger.states.angered].has(fsm_anger.state):
-		direction = nav.get_next_path_position() - parent.global_position
-		direction = direction.normalized()
-		
-		parent.velocity = parent.velocity.lerp(direction * speed, delta * 10)
+	if [fsm_anger.states.angered, fsm_anger.states.treasure_seeking].has(fsm_anger.state):
+		if ![states.hurt].has(state):
+			direction = nav.get_next_path_position() - parent.global_position
+			direction = direction.normalized()
+			parent.velocity.x = move_toward(parent.velocity.x, direction.x * speed, delta * 20)
+			parent.velocity.z = move_toward(parent.velocity.z, direction.z * speed, delta * 20)
 	parent.move_and_slide()
 
 func _handle_gravity(delta):
@@ -57,16 +53,6 @@ func _enter_state(new_state,old_state):
 	match new_state:
 		states.idle:
 			mesh_instance.material_override.albedo_color = default_color
-		states.walk:
-			if parent.is_on_floor(): # We don't want to change speed while in the air 
-				speed = SPEED_WALK
-		states.sprint:
-			if parent.is_on_floor(): # We don't want to change speed while in the air 
-				speed = SPEED_SPRINT
-		states.jump:
-			parent.velocity.y = JUMP_HEIGHT
 		states.hurt:
 			mesh_instance.material_override.albedo_color = Color.ALICE_BLUE
-			tmr_hurt_duration.start(0.2)
-			
-			
+			tmr_hurt_duration.start(0.15)

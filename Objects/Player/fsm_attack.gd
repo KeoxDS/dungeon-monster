@@ -3,8 +3,9 @@ extends "res://AbstractScripts/state_machine.gd"
 @onready var tmr_attack_duration: Timer = $"../../Timers/tmrAttackDuration"
 @onready var rc_melee: RayCast3D = $"../../Head/RCMelee"
 @onready var fsm_item: Node3D = $"../fsmItem"
-const ARROW = preload("res://Objects/Arrows/Arrow.tscn")
+const ARROW = preload("res://Objects/Projectiles/Arrow.tscn")
 var melee_range_enemies = []
+
 func _ready() -> void:
 	add_state("idle")
 	add_state("attack")

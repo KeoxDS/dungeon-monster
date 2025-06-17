@@ -9,15 +9,19 @@ var hp
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var camera_view_model: Camera3D = $Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel
 @onready var viewmodel_viewport: SubViewport = $Head/Camera3D/SubViewportContainer/SubViewport
-@onready var lbl_hp: Label = $HUD/lblHP
+@onready var lbl_hp: Label = %lblHP
+@onready var lbl_treasure_hp: Label = %lblTreasureHP
+
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_attack: Node3D = $StateMachines/fsmAttack
 @onready var fsm_item: Node3D = $StateMachines/fsmItem
+@onready var world: Node3D = $".."
 
 func _ready():
 	hp = HP
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Make the cursor not leave the screen
 	viewmodel_viewport.size = DisplayServer.window_get_size()
+
 
 func _input(event: InputEvent) -> void:
 	# Mouse Movement
@@ -28,6 +32,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	camera_view_model.global_transform = camera.global_transform #update the camera of the viewmodels to have the same position as the enviroment camera, to match lighting and fix some bugs
+	lbl_treasure_hp.text = "Treasure Left: " + str(world.treasure.hp)
 
 func take_damage(damage, knockback_direction):
 	hp -= damage

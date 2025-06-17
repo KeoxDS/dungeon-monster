@@ -2,30 +2,55 @@ extends CharacterBody3D
 
 
 ## Specifics
-var HP = 25
+@export var HP := 25
+@export var can_shoot = false
+@export var SPEED = 5
 var hp
 ## Imports
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_anger: Node3D = $StateMachines/fsmAnger
 @onready var mesh_instance: MeshInstance3D = $MeshInstance3D
-
+@onready var world: Node3D = $"../.."
+@onready var tmr_shoot_cooldown: Timer = $Timers/tmrShootCooldown
+const FIREBALL = preload("res://Objects/Projectiles/Fireball.tscn")
 func _ready() -> void:
 	# We create a unique material for each enemy, because if we don't, when we change one enemy's
 	# color (like when an enemy is hurt) all enemies with the same material will change color.
 	var unique_material = mesh_instance.get_active_material(0).duplicate() # Duplicate the original material
 	mesh_instance.material_override = unique_material # Assign the unique material to this enemy's mesh
-	
 	hp = HP
 
 func take_damage(damage, knockback_direction):
 	fsm_move.set_state(fsm_move.states.hurt)
 	hp -= damage
-	velocity = knockback_direction * 50
+	velocity = knockback_direction * 15
 	if hp <= 0:
 		queue_free()
 
+func _physics_process(delta: float) -> void:
+	if global_position.y < -20:
+		queue_free()
+	if can_shoot:
+		shoot()
+		can_shoot = false
+		tmr_shoot_cooldown.start(1)
 
+func shoot():
+	var projectile = FIREBALL.instantiate()
+	projectile.global_position = global_position
+	projectile.direction = (world.player.global_transform.origin - global_transform.origin).normalized()
+	projectile.shooter = self
+	projectile.speed = 15.0
+	world.add_child(projectile)
+
+	
+	
 func _on_area_attack_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		body.take_damage(5,fsm_move.direction)
+	pass # Replace with function body.
+
+
+func _on_tmr_shoot_cooldown_timeout() -> void:
+	can_shoot = true
 	pass # Replace with function body.
