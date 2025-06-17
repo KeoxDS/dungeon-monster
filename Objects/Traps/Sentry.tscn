@@ -18,9 +18,9 @@ radius = 0.274902
 height = 4.12579
 radius = 14.7163
 
-[node name="Sentry" type="StaticBody3D"]
+[node name="Sentry" type="CharacterBody3D"]
 collision_layer = 8
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_tr3xy")
 
 [node name="Muzzle" type="Marker3D" parent="."]

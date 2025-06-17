@@ -1,12 +1,16 @@
-extends StaticBody3D
+extends CharacterBody3D
 
 @onready var head: Node3D = $Head
-const ARROW = preload("res://Objects/Projectiles/Arrow.tscn")
+const ARROW = preload("res://Objects/Projectiles/Pellet.tscn")
 var can_shoot = true
 @onready var tmr_shoot_cooldown: Timer = $tmrShootCooldown
 var enemies_in_range = []
 var hp = 150
 @onready var lbl_hp: Label3D = $lblHP
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+func _ready() -> void:
+	print("Sentry" + str(global_position))
 
 func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
@@ -42,13 +46,18 @@ func _physics_process(delta: float) -> void:
 	lbl_hp.rotate_y(deg_to_rad(180))
 	lbl_hp.text = "HP: " + str(hp)
 	
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	move_and_slide()
+
+
+
 func shoot(target):
 	var projectile = ARROW.instantiate()
+	get_parent().add_child(projectile)
 	projectile.global_position = $Muzzle.global_position
 	projectile.direction = (target.global_position - global_position).normalized()
 	projectile.shooter = self
-	projectile.speed = 12
-	get_parent().add_child(projectile)
 
 
 func _on_area_detect_body_entered(body: Node3D) -> void:

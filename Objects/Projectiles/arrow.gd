@@ -1,6 +1,6 @@
 extends Area3D
 
-var speed = 30.0
+@export var speed := 30.0
 var velocity = Vector3.ZERO
 var direction = Vector3()
 var shooter

@@ -3,9 +3,11 @@ extends "res://AbstractScripts/state_machine.gd"
 @onready var tmr_attack_duration: Timer = $"../../Timers/tmrAttackDuration"
 @onready var rc_melee: RayCast3D = $"../../Head/RCMelee"
 @onready var fsm_item: Node3D = $"../fsmItem"
+@onready var tmr_shoot_cooldown: Timer = $"../../Timers/tmrShootCooldown"
+
 const ARROW = preload("res://Objects/Projectiles/Arrow.tscn")
 var melee_range_enemies = []
-
+const SENTRY = preload("res://Objects/Traps/Sentry.tscn")
 func _ready() -> void:
 	add_state("idle")
 	add_state("attack")
@@ -13,11 +15,14 @@ func _ready() -> void:
 
 func shoot():
 	var arrow = ARROW.instantiate()
+	parent.get_parent().add_child(arrow)
 	arrow.global_position = parent.head.global_position
 	var arrow_dir = -parent.camera.global_transform.basis.z.normalized()
 	arrow.direction = arrow_dir
+	arrow.speed = fsm_item.arrow_speed
+	arrow.damage = fsm_item.arrow_damage
 	arrow.shooter = parent
-	parent.get_parent().add_child(arrow)
+	arrow.knockback_strength = fsm_item.arrow_knockback
 
 func _get_transition(delta):
 	match state:
@@ -37,23 +42,26 @@ func _enter_state(new_state,old_state):
 			match fsm_item.state:
 				fsm_item.states.melee:
 					anim_attacks.play("sword_attack")
-					tmr_attack_duration.start(0.05)
+					tmr_attack_duration.start(fsm_item.sword_speed)
 					melee_sweep()
-					#if rc_melee.is_colliding():
-						#deal_melee_damage()
 				fsm_item.states.ranged:
-					shoot()
+					if tmr_shoot_cooldown.is_stopped():
+						shoot()
+						tmr_shoot_cooldown.start(fsm_item.bow_speed)
+				fsm_item.states.place_sentry:
+					place_sentry()
 				
 			
 func melee_sweep():
 	for enemy in melee_range_enemies:
-		enemy.take_damage(5,-parent.camera.global_transform.basis.z.normalized(), 15) #First arg is the damage we deal, second the knockback direction)
+		enemy.take_damage(fsm_item.sword_damage,-parent.camera.global_transform.basis.z.normalized(), fsm_item.sword_knockback) #First arg is the damage we deal, second the knockback direction)
 	pass
 
-#func deal_melee_damage():
-	#var collider = rc_melee.get_collider()
-	#collider.take_damage(5, -parent.camera.global_transform.basis.z.normalized()) #First arg is the damage we deal, second the knockback direction
-	#
+func place_sentry():
+	var sentry = SENTRY.instantiate()
+	parent.get_parent().add_child(sentry)
+	sentry.global_position = parent.global_position
+	print(sentry.global_position)
 
 func _on_anim_attacks_animation_finished(anim_name: StringName) -> void:
 	anim_attacks.play("RESET")

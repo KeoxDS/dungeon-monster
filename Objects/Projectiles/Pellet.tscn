@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dus6xje52wxum"]
+
+[ext_resource type="PackedScene" uid="uid://d3tajq8emq257" path="res://Objects/Projectiles/Arrow.tscn" id="1_3pj3v"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pj3v"]
+size = Vector3(0.4, 0.4, 0.84433)
+
+[node name="Pellet" instance=ExtResource("1_3pj3v")]
+speed = 120.0
+knockback_strength = 1
+damage = 3
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0114658, 0.0157615, -0.00315905)
+shape = SubResource("BoxShape3D_3pj3v")
+
+[node name="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(0.27, 0, 0, 0, -1.83806e-08, -0.248, 0, 0.4205, -1.08404e-08, 0, 0, 0)

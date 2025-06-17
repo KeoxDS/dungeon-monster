@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://burhgv5vbo70e"]
+[gd_scene load_steps=17 format=3 uid="uid://burhgv5vbo70e"]
 
 [ext_resource type="Script" uid="uid://gi6612a77h1t" path="res://Objects/Player/player.gd" id="1_oansn"]
 [ext_resource type="Script" uid="uid://c3r7td6r81iji" path="res://Objects/Player/fsm_move.gd" id="1_we6tp"]
@@ -15,6 +15,14 @@
 
 [sub_resource type="TextMesh" id="TextMesh_b0me6"]
 text = "D"
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b0me6"]
+top_radius = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b872d"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.59
 
 [sub_resource type="Animation" id="Animation_2n88f"]
 length = 0.001
@@ -74,7 +82,8 @@ size = Vector3(2, 0.281616, 2.39697)
 bg_color = Color(0.882353, 0.0941176, 0.12549, 0.188235)
 
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
-collision_mask = 6
+visible = false
+collision_mask = 14
 script = ExtResource("1_oansn")
 
 [node name="StateMachines" type="Node3D" parent="."]
@@ -137,6 +146,18 @@ transform = Transform3D(0.0266643, 0.134255, 0.987949, -0.00110311, 3.2452, -0.0
 layers = 2
 mesh = SubResource("TextMesh_b0me6")
 
+[node name="Sentry" type="Node3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
+transform = Transform3D(-0.0530233, -0.0081137, 0.320543, -0.0491598, 0.32126, 0, -0.316855, -0.0484856, -0.0536405, 0.046, -0.236, -0.407)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Sentry"]
+transform = Transform3D(-0.53, 4.63341e-08, -2.02533e-15, 0, -2.3167e-08, -0.53, -4.63341e-08, -0.53, 2.3167e-08, 0.0109951, 0.439137, -0.346913)
+layers = 2
+mesh = SubResource("CylinderMesh_b0me6")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Sentry"]
+layers = 2
+mesh = SubResource("CylinderMesh_b872d")
+
 [node name="AnimAttacks" type="AnimationPlayer" parent="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel"]
 libraries = {
 &"": SubResource("AnimationLibrary_heyqs")
@@ -155,6 +176,9 @@ shape = SubResource("BoxShape3D_b0me6")
 one_shot = true
 
 [node name="tmrHurtDuration" type="Timer" parent="Timers"]
+one_shot = true
+
+[node name="tmrShootCooldown" type="Timer" parent="Timers"]
 one_shot = true
 
 [node name="HUD" type="Control" parent="."]

@@ -37,11 +37,11 @@ func _physics_process(delta: float) -> void:
 
 func shoot():
 	var projectile = FIREBALL.instantiate()
+	world.add_child(projectile)
 	projectile.global_position = global_position
 	projectile.direction = (world.player.global_transform.origin - global_transform.origin).normalized()
 	projectile.shooter = self
 	projectile.speed = 15.0
-	world.add_child(projectile)
 
 	
 	

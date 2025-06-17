@@ -1,12 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://d227ppxnolnhk"]
+[gd_scene load_steps=6 format=3 uid="uid://d227ppxnolnhk"]
 
 [ext_resource type="Script" uid="uid://ehtiqky23uwq" path="res://AbstractScripts/controller.gd" id="1_invsn"]
 [ext_resource type="PackedScene" uid="uid://brxh6a0ow61ma" path="res://Menus/PauseMenu.tscn" id="2_n0uvb"]
 [ext_resource type="Script" uid="uid://bv7hf65r57utf" path="res://Menus/pause_menu.gd" id="3_g32us"]
+[ext_resource type="PackedScene" uid="uid://ha4hrhwxptxw" path="res://Menus/ShopMenu/ShopMenu.tscn" id="4_mai7b"]
+[ext_resource type="Script" uid="uid://cta6jamacq5ox" path="res://AbstractScripts/fsm_menus.gd" id="5_pb3bj"]
 
 [node name="Controller" type="Node"]
 process_mode = 3
 script = ExtResource("1_invsn")
+
+[node name="fsmMenus" type="Node" parent="."]
+script = ExtResource("5_pb3bj")
 
 [node name="PauseMenu" parent="." instance=ExtResource("2_n0uvb")]
 visible = false
@@ -34,5 +39,8 @@ text = "Back"
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="PauseMenu/VBoxContainer/btnBack" to="PauseMenu" method="_on_btn_back_pressed"]
+[node name="ShopMenu" parent="." instance=ExtResource("4_mai7b")]
+visible = false
+
+[connection signal="pressed" from="PauseMenu/VBoxContainer/btnBack" to="fsmMenus" method="_on_btn_back_pressed"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/btnQuit" to="PauseMenu" method="_on_btn_quit_pressed"]
