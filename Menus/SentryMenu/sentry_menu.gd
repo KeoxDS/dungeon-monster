@@ -21,7 +21,7 @@ func _on_btn_repair_pressed() -> void:
 	if player.gold >= repair_price:
 		fsm_menus.set_state(fsm_menus.states.normal)
 		player.fsm_attack.looked_at_sentry.hp = player.fsm_attack.looked_at_sentry.HP
-		
+		player.remove_gold(repair_price)
 
 
 func _on_btn_destroy_2_pressed() -> void:

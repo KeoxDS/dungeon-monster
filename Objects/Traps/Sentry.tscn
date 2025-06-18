@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c2hkbpdjvey27"]
+[gd_scene load_steps=7 format=3 uid="uid://c2hkbpdjvey27"]
 
 [ext_resource type="Script" uid="uid://b2avjmvoaenff" path="res://Objects/Traps/sentry.gd" id="1_tr3xy"]
 
@@ -17,6 +17,10 @@ radius = 0.274902
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_tr3xy"]
 height = 4.12579
 radius = 14.7163
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tr3xy"]
+radius = 0.692839
+height = 1.43699
 
 [node name="Sentry" type="CharacterBody3D" groups=["Sentries"]]
 collision_layer = 8
@@ -54,7 +58,21 @@ shape = SubResource("CylinderShape3D_tr3xy")
 
 [node name="lblHP" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.00122, 0)
+billboard = 1
 text = "HP:"
+
+[node name="areaHurtBox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="areaHurtBox"]
+shape = SubResource("CapsuleShape3D_tr3xy")
+
+[node name="tmrDamageTick" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="body_entered" from="areaDetect" to="." method="_on_area_detect_body_entered"]
 [connection signal="body_exited" from="areaDetect" to="." method="_on_area_detect_body_exited"]
+[connection signal="body_entered" from="areaHurtBox" to="." method="_on_area_hurt_box_body_entered"]
+[connection signal="body_exited" from="areaHurtBox" to="." method="_on_area_hurt_box_body_exited"]
+[connection signal="timeout" from="tmrDamageTick" to="." method="_on_tmr_damage_tick_timeout"]

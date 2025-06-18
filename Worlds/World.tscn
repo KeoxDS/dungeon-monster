@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://ciodnarhsmkqb"]
+[gd_scene load_steps=24 format=3 uid="uid://ciodnarhsmkqb"]
 
 [ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
 [ext_resource type="Script" uid="uid://b7m38qr2wjq60" path="res://Worlds/world.gd" id="1_ywvb4"]
@@ -6,13 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://drnxj5a2cui4d" path="res://Objects/Enemy/Knight.tscn" id="4_p83nl"]
 [ext_resource type="PackedScene" uid="uid://cltiorptpruo2" path="res://Objects/Treasure/Treasure.tscn" id="4_ysegl"]
 [ext_resource type="PackedScene" uid="uid://c2xb38vvhed60" path="res://Objects/Enemy/Mage.tscn" id="5_fc1d8"]
+[ext_resource type="PackedScene" uid="uid://3fa4nlmwbpf4" path="res://Objects/RespawnPad/RespawnPad.tscn" id="7_eqiri"]
 [ext_resource type="PackedScene" uid="uid://dnl0gepub5ixr" path="res://Objects/Spawner/Spawner.tscn" id="7_fc1d8"]
 [ext_resource type="Script" uid="uid://bwnbqkplgi5qi" path="res://Objects/Spawner/SpawnEvent.gd" id="8_4reng"]
 [ext_resource type="PackedScene" uid="uid://c2hkbpdjvey27" path="res://Objects/Traps/Sentry.tscn" id="8_m7av2"]
 [ext_resource type="PackedScene" uid="uid://dmaf3haj066p5" path="res://Objects/Gold/GoldCoin.tscn" id="9_4reng"]
 [ext_resource type="PackedScene" uid="uid://dfpatff4d5okj" path="res://addons/godot_3d_cursor/3d_cursor.tscn" id="11_sp2ln"]
-[ext_resource type="Script" uid="uid://cd5s61bmq2ld3" path="res://addons/godot_3d_cursor/3d_cursor.gd" id="12_eqiri"]
 [ext_resource type="PackedScene" uid="uid://0huda857erl1" path="res://Worlds/Dungeon/Dungeon.glb" id="12_sp2ln"]
+[ext_resource type="PackedScene" uid="uid://l7yo5eesenht" path="res://Objects/ShopOwner/Shop.tscn" id="13_473q8"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_8djc0"]
 vertices = PackedVector3Array(-30.3021, 0.25, 14.0869, -26.0521, 0.25, 14.0869, -25.8021, 0.25, 12.0869, -30.5521, 0.25, 12.0869, -23.0521, 0.25, -1.16306, -23.0521, 0.25, -6.66306, -34.8021, 0.25, -6.66306, -23.0521, 0.25, 12.0869, -23.0521, 0.25, 6.08694, -21.0521, 0.25, 5.83694, -21.0521, 0.25, -0.913061, -34.8021, 0.25, 12.0869, -13.0521, 0.25, 5.83694, -12.8021, 0.25, -0.913061, -11.3021, 0.25, 6.08694, -11.3021, 0.25, 8.08694, -7.80206, 0.25, 8.08694, -7.80206, 0.25, 6.08694, -6.05206, 0.25, 5.83694, -6.30206, 0.25, -0.913061, 8.94794, 0.25, 5.83694, 8.94794, 0.25, -0.913061, -11.3021, 0.25, 23.0869, -11.8021, 0.25, 23.3369, -11.8021, 0.25, 26.8369, -7.80206, 0.25, 26.8369, -30.3021, 0.25, 21.3369, -26.0521, 0.25, 21.3369, -26.0521, 0.25, 27.3369, -24.0521, 0.25, 27.0869, -24.0521, 0.25, 23.3369, -26.0521, 0.25, 23.0869, -30.5521, 0.25, 23.3369, -30.5521, 0.25, 27.0869, -30.3021, 0.25, 29.0869, -26.0521, 0.25, 29.0869, -37.0521, 0.25, 23.3369, -36.8021, 0.25, 27.0869, -38.5521, 0.25, 27.3369, -43.3021, 0.25, 23.3369, -43.3021, 0.25, 36.8369, -43.8021, 0.25, 37.0869, -38.5521, 0.25, 37.3369, -30.3021, 0.25, 41.3369, -26.0521, 0.25, 41.5869, -51.0521, 0.25, 42.0869, -47.0521, 0.25, 41.8369, -46.8021, 0.25, 37.0869, -54.3021, 0.25, 37.3369, -54.3021, 0.25, 50.3369, -51.0521, 0.25, 50.5869, -45.5521, 0.25, 41.8369, -45.3021, 0.25, 42.5869, -38.5521, 0.25, 42.3369, -30.5521, 0.25, 43.0869, -31.0521, 0.25, 50.3369, -31.0521, 0.25, 56.8369, -26.0521, 0.25, 56.8369, -36.3021, 0.25, 43.0869, -36.3021, 0.25, 50.0869, -45.3021, 0.25, 52.3369, -40.8021, 0.25, 52.3369, -40.5521, 0.25, 50.0869, -38.3021, 0.25, 43.0869, -54.5521, 0.25, 55.0869, -54.3021, 0.25, 55.8369, -51.0521, 0.25, 55.5869, -54.5521, 0.25, 52.0869, -61.8021, 0.25, 52.0869, -61.8021, 0.25, 55.0869, -45.5521, 0.25, 56.3369, -45.5521, 0.25, 60.0869, -45.3021, 0.25, 60.8369, -41.0521, 0.25, 58.8369, -40.5521, 0.25, 59.0869, -50.8021, 0.25, 56.3369, -54.3021, 0.25, 60.0869, -31.3021, 0.25, 59.0869, -26.0521, 0.25, 62.3369, -31.3021, 0.25, 69.0869, -45.3021, 0.25, 69.0869)
@@ -22,8 +23,8 @@ polygons = [PackedInt32Array(0, 3, 1), PackedInt32Array(1, 3, 2), PackedInt32Arr
 
 [sub_resource type="Resource" id="Resource_473q8"]
 script = ExtResource("8_4reng")
-time_stamp = 3.0
-enemy_scene = ExtResource("4_p83nl")
+time_stamp = 0.0
+enemy_scene = ExtResource("5_fc1d8")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [sub_resource type="Resource" id="Resource_7yxei"]
@@ -73,7 +74,7 @@ transform = Transform3D(1, 0, 0, 0, -0.696812, 0.717254, 0, 0.717254, 0.696812, 
 layers = 3
 
 [node name="Player" parent="." instance=ExtResource("1_osawv")]
-transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -3.54468, 4.67403, 0.810092)
+transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -33.7622, 1.95, 60.5748)
 
 [node name="Controller" parent="." instance=ExtResource("2_d11ax")]
 unique_name_in_owner = true
@@ -110,6 +111,9 @@ transform = Transform3D(-0.00434602, 0, 0.999991, 0, 1, 0, -0.999991, 0, -0.0043
 [node name="Sentry" parent="." instance=ExtResource("8_m7av2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.9606, 0.703526, -10.8677)
 
+[node name="RespawnPad" parent="." instance=ExtResource("7_eqiri")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.86594, -0.0499997, 2.59433)
+
 [node name="GoldCoin" parent="." instance=ExtResource("9_4reng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4413, 1.15932, -11.3387)
 
@@ -123,11 +127,32 @@ spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_473q8"), S
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.127, 5.95, 53.7303)
 spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_esbd5"), SubResource("Resource_sp2ln"), SubResource("Resource_eqiri")])
 
-[node name="3DCursor" parent="." instance=ExtResource("11_sp2ln")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7455, -0.0500011, 67.038)
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 56.0
+offset_top = -96.0
+offset_right = 96.0
+offset_bottom = -56.0
+grow_vertical = 0
 
-[node name="@Marker3D@71755" type="Marker3D" parent="." instance=ExtResource("11_sp2ln")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.127, -0.0500002, 53.7303)
-script = ExtResource("12_eqiri")
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(270, 160)
+render_target_update_mode = 4
+
+[node name="MiniMapCam" type="Camera3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -28.875, 59.12, 31.869)
+
+[node name="Shop" parent="." instance=ExtResource("13_473q8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.6747, 0.95, -5.98614)
+
+[node name="DeathCamera" type="Camera3D" parent="."]
+transform = Transform3D(-0.526956, -0.305959, 0.79291, 0, 0.932954, 0.359997, -0.849893, 0.189702, -0.491625, -22.5595, 4.04417, -1.15041)
+fov = 95.3
+
+[node name="3DCursor" parent="." instance=ExtResource("11_sp2ln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.7622, -0.0500002, 60.5748)
 
 [editable path="Environment/NavigationRegion3D/Dungeon"]

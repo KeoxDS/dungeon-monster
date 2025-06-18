@@ -27,7 +27,8 @@ func _ready() -> void:
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
-	if [fsm_anger.states.angered, fsm_anger.states.treasure_seeking].has(fsm_anger.state):
+	if [fsm_anger.states.angered, fsm_anger.states.treasure_seeking,
+	fsm_anger.states.angered_sentry].has(fsm_anger.state):
 		if ![states.hurt].has(state):
 			direction = nav.get_next_path_position() - parent.global_position
 			direction = direction.normalized()

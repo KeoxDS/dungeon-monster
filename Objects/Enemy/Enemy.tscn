@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://d2jtv3tykpca0" path="res://Objects/Enemy/fsm_anger.gd" id="3_8je80"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klyfy"]
-height = 1.51198
+height = 2.00806
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3atba"]
 albedo_color = Color(1, 0.160784, 0.156863, 1)
@@ -62,6 +62,7 @@ shape = SubResource("CapsuleShape3D_8je80")
 
 [node name="lblHP" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10793, 0)
+billboard = 1
 text = "HP: "
 
 [connection signal="timeout" from="Timers/tmrShootCooldown" to="." method="_on_tmr_shoot_cooldown_timeout"]

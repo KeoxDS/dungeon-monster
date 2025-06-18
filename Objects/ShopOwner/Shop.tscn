@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://l7yo5eesenht"]
+
+[ext_resource type="Script" uid="uid://b7fcvheheny4b" path="res://Objects/ShopOwner/shop.gd" id="1_1h5jj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1xyt"]
+albedo_color = Color(1, 0.835294, 0.0901961, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1h5jj"]
+material = SubResource("StandardMaterial3D_a1xyt")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a1xyt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a1xyt"]
+radius = 2.24091
+
+[node name="Shop" type="StaticBody3D" groups=["Terrain"]]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_1h5jj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_1h5jj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_a1xyt")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_a1xyt")
+
+[node name="lblTitle" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13698, 0)
+billboard = 1
+text = "SHOP"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

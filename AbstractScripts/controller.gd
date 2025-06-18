@@ -11,7 +11,9 @@ var is_shopping = false
 
 var wave_active: bool = false
 var wave_timer: float = 0.0
-var wave1_duration: float = 160
+var wave1_duration: float = 160.0
+
+
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("dbg_restart"):
@@ -30,6 +32,12 @@ func _process(delta: float) -> void:
 	if not wave_active:
 		return
 	if wave_timer >= wave1_duration:
-		return
+		fsm_menus.set_state(fsm_menus.states.game_won)
 	wave_timer += delta
 	
+
+
+func _on_btn_restart_pressed() -> void:
+	get_tree().reload_current_scene()
+	
+	pass # Replace with function body.

@@ -22,6 +22,7 @@ func _ready() -> void:
 	add_state("sprint")
 	add_state("jump")
 	add_state("hurt")
+	add_state("disabled")
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
@@ -47,8 +48,9 @@ func _handle_gravity(delta):
 		parent.velocity.y -= gravity * delta
 
 func _state_logic(delta):
-	_handle_movement(delta)
-	_handle_gravity(delta)
+	if ![states.disabled].has(state):
+		_handle_movement(delta)
+		_handle_gravity(delta)
 
 func _get_transition(delta):
 	match state:
@@ -83,6 +85,8 @@ func _get_transition(delta):
 		states.hurt:
 			if tmr_hurt_duration.is_stopped():
 				return states.idle
+		states.disabled:
+			%lblRespawn.text = "Respawning in: " + str(int(%tmrRespawnDuration.time_left))
 
 func _enter_state(new_state,old_state):
 	match new_state:
@@ -99,7 +103,13 @@ func _enter_state(new_state,old_state):
 		states.hurt:
 			tmr_hurt_duration.start(0.2)
 			pnl_hurt.visible = true
+		states.disabled:
+			%lblRespawn.visible = true
 
+func _exit_state(old_state, new_state):
+	match old_state:
+		states.disabled:
+			%lblRespawn.visible = false
 
 func _on_tmr_hurt_duration_timeout() -> void:
 	pnl_hurt.visible = false

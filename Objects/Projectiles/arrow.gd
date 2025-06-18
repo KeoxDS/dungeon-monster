@@ -4,6 +4,7 @@ extends Area3D
 var velocity = Vector3.ZERO
 var direction = Vector3()
 var shooter
+var is_sentry_bullet = false
 @export var knockback_strength := 15
 @export var damage := 5
 func _physics_process(delta: float) -> void:
@@ -26,6 +27,11 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemies"):
+		if [body.fsm_anger.states.idle, body.fsm_anger.states.treasure_seeking,
+		body.fsm_anger.states.angered].has(body.fsm_anger.state):
+			if is_sentry_bullet:
+				body.fsm_anger.sentry = shooter # Anger the enemy
+				body.fsm_anger.set_state(body.fsm_anger.states.angered_sentry)
 		if [body.fsm_anger.states.idle, body.fsm_anger.states.treasure_seeking].has(body.fsm_anger.state):
 			body.fsm_anger.target = shooter # Anger the enemy
 			body.fsm_anger.set_state(body.fsm_anger.states.angered)

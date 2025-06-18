@@ -26,7 +26,8 @@ func _ready() -> void:
 func take_damage(damage, knockback_direction, knockback_strength):
 	fsm_move.set_state(fsm_move.states.hurt)
 	hp -= damage
-	velocity = knockback_direction * knockback_strength
+	if knockback_strength > 0:
+		velocity = knockback_direction * knockback_strength
 	if hp <= 0:
 		die()
 
@@ -40,13 +41,12 @@ func _physics_process(delta: float) -> void:
 	if global_position.y < -20:
 		queue_free()
 	if can_shoot:
-		shoot()
-		can_shoot = false
-		tmr_shoot_cooldown.start(1)
+		if world.player.global_position.distance_to(global_position) < 50:
+			shoot()
+			can_shoot = false
+			tmr_shoot_cooldown.start(1)
 		
 	# Update the hp label
-	lbl_hp.look_at(get_viewport().get_camera_3d().global_position)
-	lbl_hp.rotate_y(deg_to_rad(180))
 	lbl_hp.text = "HP: " + str(hp)
 
 func shoot():
@@ -60,7 +60,7 @@ func shoot():
 	
 	
 func _on_area_attack_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Player") or body.is_in_group("Sentries"):
+	if body.is_in_group("Player"):
 		body.take_damage(5,fsm_move.direction, 15)
 	pass # Replace with function body.
 

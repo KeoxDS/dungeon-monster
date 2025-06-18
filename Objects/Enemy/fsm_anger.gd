@@ -2,7 +2,7 @@ extends "res://AbstractScripts/state_machine.gd"
 
 var target
 @onready var nav: NavigationAgent3D = $"../../NavigationAgent3D"
-
+var sentry
 func _ready() -> void:
 	add_state("idle")
 	add_state("treasure_seeking")
@@ -13,9 +13,13 @@ func _ready() -> void:
 func _get_transition(delta):
 	match state:
 		states.angered:
-			if !is_instance_valid(target):
+			if !is_instance_valid(target) or [target.fsm_move.states.disabled].has(target.fsm_move.state):
 				return states.treasure_seeking
 			nav.target_position = target.global_position
+		states.angered_sentry:
+			if !is_instance_valid(sentry):
+				return states.treasure_seeking
+			nav.target_position = sentry.global_position
 		states.treasure_seeking:
 			nav.target_position = parent.world.treasure.global_position
 

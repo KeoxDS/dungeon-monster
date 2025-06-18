@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://burhgv5vbo70e"]
+[gd_scene load_steps=18 format=3 uid="uid://burhgv5vbo70e"]
 
 [ext_resource type="Script" uid="uid://gi6612a77h1t" path="res://Objects/Player/player.gd" id="1_oansn"]
 [ext_resource type="Script" uid="uid://c3r7td6r81iji" path="res://Objects/Player/fsm_move.gd" id="1_we6tp"]
@@ -79,6 +79,11 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_b0me6"]
 size = Vector3(2, 0.281616, 2.39697)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b872d"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_b872d"]
+material = SubResource("StandardMaterial3D_b872d")
+
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
 collision_mask = 14
 safe_margin = 0.15
@@ -114,8 +119,11 @@ cull_mask = 1048573
 current = true
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera3D"]
-offset_right = 512.0
-offset_bottom = 512.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="SubViewport" type="SubViewport" parent="Head/Camera3D/SubViewportContainer"]
 transparent_bg = true
@@ -181,6 +189,11 @@ one_shot = true
 one_shot = true
 
 [node name="tmrShootCooldown" type="Timer" parent="Timers"]
+one_shot = true
+
+[node name="tmrRespawnDuration" type="Timer" parent="Timers"]
+unique_name_in_owner = true
+wait_time = 8.0
 one_shot = true
 
 [node name="HUD" type="Control" parent="."]
@@ -252,7 +265,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="lblRespawn" type="Label" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Respawning in: "
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 2.04438, 0)
+layers = 4
+mesh = SubResource("PlaneMesh_b872d")
+
 [connection signal="animation_finished" from="Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/AnimAttacks" to="StateMachines/fsmAttack" method="_on_anim_attacks_animation_finished"]
 [connection signal="body_entered" from="Head/areaMelee" to="StateMachines/fsmAttack" method="_on_area_melee_body_entered"]
 [connection signal="body_exited" from="Head/areaMelee" to="StateMachines/fsmAttack" method="_on_area_melee_body_exited"]
 [connection signal="timeout" from="Timers/tmrHurtDuration" to="StateMachines/fsmMove" method="_on_tmr_hurt_duration_timeout"]
+[connection signal="timeout" from="Timers/tmrRespawnDuration" to="." method="_on_tmr_respawn_duration_timeout"]

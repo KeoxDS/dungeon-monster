@@ -6,6 +6,7 @@
 albedo_color = Color(0.224617, 0.596495, 0.758235, 1)
 
 [node name="Mage" instance=ExtResource("1_bdxdc")]
+can_shoot = true
 
 [node name="MeshInstance3D" parent="." index="1"]
 material_override = SubResource("StandardMaterial3D_bdxdc")
