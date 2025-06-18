@@ -81,6 +81,7 @@ size = Vector3(2, 0.281616, 2.39697)
 
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
 collision_mask = 14
+safe_margin = 0.15
 script = ExtResource("1_oansn")
 
 [node name="StateMachines" type="Node3D" parent="."]

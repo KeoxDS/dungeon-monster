@@ -11,7 +11,7 @@ var is_shopping = false
 
 var wave_active: bool = false
 var wave_timer: float = 0.0
-var wave1_duration: float = 5
+var wave1_duration: float = 160
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("dbg_restart"):

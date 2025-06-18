@@ -1,50 +1,39 @@
-[gd_scene load_steps=22 format=3 uid="uid://ciodnarhsmkqb"]
+[gd_scene load_steps=17 format=3 uid="uid://ciodnarhsmkqb"]
 
 [ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
 [ext_resource type="Script" uid="uid://b7m38qr2wjq60" path="res://Worlds/world.gd" id="1_ywvb4"]
 [ext_resource type="PackedScene" uid="uid://d227ppxnolnhk" path="res://AbstractScripts/Controller.tscn" id="2_d11ax"]
 [ext_resource type="PackedScene" uid="uid://drnxj5a2cui4d" path="res://Objects/Enemy/Knight.tscn" id="4_p83nl"]
 [ext_resource type="PackedScene" uid="uid://cltiorptpruo2" path="res://Objects/Treasure/Treasure.tscn" id="4_ysegl"]
-[ext_resource type="PackedScene" uid="uid://c2xb38vvhed60" path="res://Objects/Enemy/Mage.tscn" id="5_fc1d8"]
-[ext_resource type="PackedScene" uid="uid://o3mcuyoondms" path="res://Objects/Enemy/Rogue.tscn" id="6_fc1d8"]
 [ext_resource type="PackedScene" uid="uid://dnl0gepub5ixr" path="res://Objects/Spawner/Spawner.tscn" id="7_fc1d8"]
 [ext_resource type="Script" uid="uid://bwnbqkplgi5qi" path="res://Objects/Spawner/SpawnEvent.gd" id="8_4reng"]
 [ext_resource type="PackedScene" uid="uid://c2hkbpdjvey27" path="res://Objects/Traps/Sentry.tscn" id="8_m7av2"]
 [ext_resource type="PackedScene" uid="uid://dmaf3haj066p5" path="res://Objects/Gold/GoldCoin.tscn" id="9_4reng"]
-[ext_resource type="MeshLibrary" uid="uid://k5hodlrou13a" path="res://Assets/Tiles/DungeonTilesMeshLibrary.tres" id="12_sp2ln"]
+[ext_resource type="PackedScene" uid="uid://dfpatff4d5okj" path="res://addons/godot_3d_cursor/3d_cursor.tscn" id="11_sp2ln"]
+[ext_resource type="PackedScene" uid="uid://0huda857erl1" path="res://Worlds/Dungeon/Dungeon.glb" id="12_sp2ln"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_8djc0"]
-vertices = PackedVector3Array(-53.4594, 7.90223, -30.2215, -53.4594, 7.90223, -26.7215, -43.9594, 7.90223, -26.9715, -43.9594, 7.90223, -30.2215, -42.7094, 0.65223, -27.2215, -42.7094, 0.65223, -26.2215, -41.7094, 0.65223, -25.9715, -39.4594, 0.65223, -25.9715, -37.9594, 0.65223, -25.9715, -37.9594, 0.65223, -30.2215, -42.7094, 0.65223, -30.2215, -42.9594, 0.65223, -29.7215, -52.4594, 0.65223, -29.7215, -52.4594, 0.65223, -27.4715, -41.7094, 0.65223, -16.4715, -39.4594, 0.65223, -16.4715, -54.4594, 0.65223, -27.2215, -60.2094, 0.65223, -29.9715, -60.2094, 0.65223, -14.4715, -53.9594, 0.65223, -14.7215, -54.4594, 0.65223, -26.2215, -53.9594, 0.65223, -25.9715, -44.2094, 0.65223, -25.9715, -44.2094, 0.65223, -24.9715, -43.2094, 0.65223, -24.9715, -43.2094, 0.65223, -25.9715, -42.2094, 7.90223, -25.2215, -42.2094, 7.90223, -15.7215, -38.9594, 7.90223, -15.7215, -38.9594, 7.90223, -25.2215, -23.7094, 0.40223, -16.2215, -17.7094, 0.40223, -16.2215, -17.7094, 0.40223, -17.4715, -16.7094, 0.40223, -17.7215, -16.7094, 0.40223, -24.7215, -23.7094, 0.40223, -24.7215, -23.7094, 2.40223, -19.7215, -23.7094, 2.40223, -17.4715, -16.4594, 2.40223, -17.4715, -16.4594, 2.40223, -19.7215, -14.2094, 0.65223, -15.2215, -16.4594, 0.65223, -14.9715, -16.9594, 0.65223, -14.4715, -16.9594, 0.65223, -3.22155, -14.2094, 0.65223, -2.97155, -1.95938, 0.65223, 0.278454, -0.459381, 0.65223, 0.278454, -0.709381, 0.65223, -17.9715, -14.2094, 0.65223, 0.778454, -2.20938, 0.65223, 0.778454, -14.2094, 0.65223, -17.9715, 0.790619, 0.65223, 0.278454, 1.04062, 0.65223, -17.9715, 2.29062, 0.65223, 0.278454, 2.54062, 0.65223, 2.02845, 14.7906, 0.65223, 2.02845, 14.7906, 0.65223, -17.9715, -39.2094, 0.65223, -14.4715, -41.9594, 0.65223, -14.4715, -44.7094, 0.65223, -5.97155, -44.7094, 0.65223, -3.22155, -37.7094, 0.65223, -3.22155, -37.7094, 0.65223, -14.9715, -44.7094, 0.65223, -14.9715, -44.9594, 0.65223, -12.9715, -46.7094, 0.65223, -6.22155, -46.7094, 0.65223, -12.9715, -17.7094, 0.65223, -14.7215, -23.9594, 0.65223, -14.9715, -25.4594, 0.65223, -14.9715, -25.2094, 0.65223, -3.22155, -37.2094, 0.65223, -2.97155, -37.2094, 0.65223, -0.721546, -29.2094, 0.65223, -0.721546, -29.2094, 0.65223, -2.97155, -27.4594, 0.65223, -3.22155, -27.7094, 0.65223, -14.9715, -60.2094, 0.65223, -5.22155, -53.9594, 0.65223, -5.22155, -53.7094, 0.65223, -6.22155, -53.7094, 0.65223, -12.9715, -51.9594, 0.65223, -6.22155, -51.9594, 0.65223, -12.9715, -29.2094, 0.65223, 1.27845, -37.4594, 0.65223, 1.52845, -43.9594, 0.65223, 1.52845, -43.9594, 0.65223, 17.7785, -27.4594, 0.65223, 1.52845, -27.7094, 0.65223, 17.7785, -14.4594, 0.65223, 1.52845, -2.20938, 0.65223, 3.77845, -0.709381, 0.65223, 19.2785, -0.459381, 0.65223, 4.02845, -14.4594, 0.65223, 17.7785, -14.2094, 0.65223, 19.2785, -16.2094, 0.65223, 1.52845, -16.2094, 0.65223, 17.7785, -0.959381, 0.65223, 1.52845, -0.959381, 0.65223, 2.77845, 1.29062, 0.65223, 2.77845, 1.29062, 0.65223, 1.52845, 2.29062, 0.65223, 4.02845, 14.7906, 0.65223, 19.2785)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(11, 10, 4), PackedInt32Array(4, 10, 7), PackedInt32Array(7, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(12, 11, 13), PackedInt32Array(13, 11, 4), PackedInt32Array(7, 15, 6), PackedInt32Array(6, 15, 14), PackedInt32Array(13, 16, 12), PackedInt32Array(12, 16, 17), PackedInt32Array(19, 18, 20), PackedInt32Array(20, 18, 17), PackedInt32Array(17, 16, 20), PackedInt32Array(20, 21, 19), PackedInt32Array(25, 24, 22), PackedInt32Array(22, 24, 23), PackedInt32Array(29, 28, 26), PackedInt32Array(26, 28, 27), PackedInt32Array(32, 31, 30), PackedInt32Array(32, 30, 33), PackedInt32Array(33, 30, 34), PackedInt32Array(34, 30, 35), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(40, 42, 41), PackedInt32Array(44, 43, 42), PackedInt32Array(42, 40, 44), PackedInt32Array(44, 40, 45), PackedInt32Array(45, 40, 46), PackedInt32Array(46, 40, 47), PackedInt32Array(49, 48, 45), PackedInt32Array(45, 48, 44), PackedInt32Array(40, 50, 47), PackedInt32Array(46, 47, 51), PackedInt32Array(51, 47, 52), PackedInt32Array(54, 53, 55), PackedInt32Array(55, 53, 56), PackedInt32Array(56, 53, 52), PackedInt32Array(53, 51, 52), PackedInt32Array(15, 57, 14), PackedInt32Array(14, 57, 58), PackedInt32Array(60, 59, 61), PackedInt32Array(61, 59, 57), PackedInt32Array(61, 57, 62), PackedInt32Array(64, 63, 58), PackedInt32Array(58, 57, 64), PackedInt32Array(64, 57, 59), PackedInt32Array(64, 59, 65), PackedInt32Array(65, 66, 64), PackedInt32Array(30, 31, 68), PackedInt32Array(68, 31, 67), PackedInt32Array(67, 42, 68), PackedInt32Array(68, 42, 69), PackedInt32Array(69, 42, 70), PackedInt32Array(70, 42, 43), PackedInt32Array(74, 73, 71), PackedInt32Array(71, 73, 72), PackedInt32Array(71, 61, 74), PackedInt32Array(74, 61, 75), PackedInt32Array(75, 61, 76), PackedInt32Array(76, 61, 62), PackedInt32Array(76, 69, 75), PackedInt32Array(75, 69, 70), PackedInt32Array(78, 77, 79), PackedInt32Array(79, 77, 80), PackedInt32Array(80, 77, 19), PackedInt32Array(19, 77, 18), PackedInt32Array(80, 82, 79), PackedInt32Array(79, 82, 81), PackedInt32Array(82, 66, 81), PackedInt32Array(81, 66, 65), PackedInt32Array(73, 83, 72), PackedInt32Array(72, 83, 84), PackedInt32Array(86, 85, 84), PackedInt32Array(83, 87, 84), PackedInt32Array(84, 87, 88), PackedInt32Array(84, 88, 86), PackedInt32Array(48, 49, 89), PackedInt32Array(89, 49, 90), PackedInt32Array(90, 92, 91), PackedInt32Array(89, 90, 95), PackedInt32Array(95, 90, 93), PackedInt32Array(93, 90, 94), PackedInt32Array(94, 90, 91), PackedInt32Array(93, 96, 95), PackedInt32Array(95, 96, 87), PackedInt32Array(87, 96, 88), PackedInt32Array(100, 99, 97), PackedInt32Array(97, 99, 98), PackedInt32Array(101, 54, 55), PackedInt32Array(91, 92, 101), PackedInt32Array(55, 102, 101), PackedInt32Array(101, 102, 91)]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d11ax"]
-albedo_color = Color(0.254533, 0.101238, 0.000959306, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_d11ax"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8djc0"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ywvb4"]
-size = Vector3(0.0629331, 18.0229, 1.00098)
+vertices = PackedVector3Array(-73.75, 0.4575, -29.5, -73.75, 0.4575, -26.5, -71.75, 0.4575, -26.5, -71.5, 0.4575, -29.75, -68.5, 0.4575, -29.75, -68.5, 0.4575, -26.25, -66.25, 0.4575, -26.5, -66.25, 0.4575, -29.5, -71.5, 0.4575, -24.25, -68.5, 0.4575, -24.25, -68.5, 0.4575, -35.5, -71.5, 0.4575, -35.5, -47.5, 0.4575, -31.5, -47.5, 0.4575, -30.5, -40.5, 0.4575, -30.5, -40.5, 0.4575, -31.5, 5.75, 0.4575, -26.5, 7.5, 0.4575, -26.5, 7.75, 0.4575, -28.5, 2.5, 0.4575, -26.25, 5.5, 0.4575, -26, 9.75, 0.4575, -28.5, 9.75, 0.4575, -31.5, 2.5, 0.4575, -31.5, 25.5, 0.4575, -28.5, 25.5, 0.4575, -31.5, -81.5, 0.4575, -24.25, -78.5, 0.4575, -24.25, -78.25, 0.4575, -26.5, -81.5, 0.4575, -29.5, -57.75, 0.4575, -26.5, -57.5, 0.4575, -24.25, -54.5, 0.4575, -24.25, -54.5, 0.4575, -29.5, 2.25, 0.4575, -25.5, -1.75, 0.4575, -25.5, -1.75, 0.4575, -22.5, 0.25, 0.4575, -22.5, 0.5, 0.4575, -20.25, 3.5, 0.4575, -20.25, 3.5, 0.4575, -22.25, 5.5, 0.4575, -22.5, -13.5, 0.4575, -20.25, -10.5, 0.4575, -20.25, -10.25, 0.4575, -22.5, -13.5, 0.4575, -25.5, -73.75, 0.4575, -14.5, -73.75, 0.4575, -17.5, -78.5, 0.4575, -17.75, -81.5, 0.4575, -14.5, -71.5, 0.4575, -14.25, -71.5, 0.4575, -12, -68.5, 0.4575, -12, -71.5, 0.4575, -17.75, -57.5, 0.4575, -11.75, -54.5, 0.4575, -11.75, -27.5, 0.4575, -23.5, -27.5, 0.4575, -14.5, -20.5, 0.4575, -14.5, -20.5, 0.4575, -23.5, -13.5, 0.4575, -1.75, -10.5, 0.4575, -1.75, 0.5, 0.4575, -10.5, 3.5, 0.4575, -10.5, -33.5, 0.4575, -19.5, -33.5, 0.4575, -14.5, -32.5, 0.4575, -14.5, -32.5, 0.4575, -19.5, -60.5, 0.4575, -6.25, -59, 0.4575, -6.5, -59, 0.4575, -9.5, -68.25, 0.4575, -9.5, -63.75, 0.4575, -6.5, -71.5, 0.4575, -6.5, -63.5, 0.4575, -1.75, -60.5, 0.4575, -1.75, -57.5, 0.4575, -9.75, -54.25, 0.4575, -9.5, -45.75, 0.4575, -6.5, -45.75, 0.4575, -9.5, -40.5, 0.4575, -4.25, -38.5, 0.4575, -4.5, -38.25, 0.4575, -6.5, -36.25, 0.4575, -6.5, -36.25, 0.4575, -9.5, -43.5, 0.4575, -2, -40.5, 0.4575, -2, -43.5, 0.4575, -6.25, -25.75, 0.4575, -6.5, -25.75, 0.4575, -9.5, -23.5, 0.4575, -6.25, -20.5, 0.4575, -9.5, -23.5, 0.4575, -1.75, -20.5, 0.4575, -1.75, -3.5, 0.4575, 0.25, -5.75, 0.4575, 0.5, -5.75, 0.4575, 3.5, -3.25, 0.4575, 3.75, -3.25, 0.4575, 9.25, 5.5, 0.4575, 9.25, -3.5, 0.4575, -5.5, 5.5, 0.4575, -5.5, -43.75, 0.4575, 7.5, -43.5, 0.4575, 9.75, -40.5, 0.4575, 9.75, -43.75, 0.4575, 0.5, -60.25, 0.4575, 0.5, -63.5, 0.4575, 7.5, -14.5, 0.4575, 3.75, -14, 0.4575, 3.5, -14.25, 0.4575, 0.5, -20.25, 0.4575, 0.5, -19.5, 0.4575, 13.75, -16.5, 0.4575, 13.75, -16.5, 0.4575, 11.75, -19.75, 0.4575, 11.5, -23.75, 0.4575, 0.5, -27.5, 0.4575, 0.5, -27.5, 0.4575, 6.25, -27.75, 0.4575, 11.5, -14.5, 0.4575, 11.5, -28, 0.4575, 6.5, -13.5, 0.4575, 0.25, -10.25, 0.4575, 0.5, 6.75, 0.4575, 4, 6.75, 0.4575, 7.25, 10, 0.4575, 7.25, 10, 0.4575, 4, -28.5, 0.4575, 11.75, -37.5, 0.4575, 16, -28.5, 0.4575, 16, -37.5, 0.4575, 6.5, -39, 0.4575, 19.5, -39, 0.4575, 16.5, -40.5, 0.4575, 16.25, -43.5, 0.4575, 16.25, -45.75, 0.4575, 16.5, -45.75, 0.4575, 19.5, -16.25, 0.4575, 18.5, -19.5, 0.4575, 21.5, -9.75, 0.4575, 21.5, -9.75, 0.4575, 18.5, 3.5, 0.4575, 17.75, 6, 0.4575, 17.5, 6, 0.4575, 14.5, 0.5, 0.4575, 18.25, -2, 0.4575, 18.5, -2, 0.4575, 21.5, 0.5, 0.4575, 14.5, 3.5, 0.4575, 21.5, 8.5, 0.4575, 19.75, 11.5, 0.4575, 19.75, 11.5, 0.4575, 17.75, 8.25, 0.4575, 17.5, 13.75, 0.4575, 17.5, 13.75, 0.4575, 14.5, 22.25, 0.4575, 17.5, 22.5, 0.4575, 19.75, 25.5, 0.4575, 19.75, 25.75, 0.4575, 17.5, 29.5, 0.4575, 14.5, 29.5, 0.4575, 17.5, -37.75, 0.4575, 16.5, -37.5, 0.4575, 19.75, -37.5, 0.4575, 21.75, -28.5, 0.4575, 21.75, -50.5, 0.4575, 19.75, -51.5, 0.4575, 16.5, -51.75, 0.4575, 18.5, -53.5, 0.4575, 18.5, -53.5, 0.4575, 32.25, -50.5, 0.4575, 32.25, -7.75, 0.4575, 21.5, -4.25, 0.4575, 21.5, -7.5, 0.4575, 23.75, -4.5, 0.4575, 23.75, 8.5, 0.4575, 34.25, 11.5, 0.4575, 34.25, 22.5, 0.4575, 34.25, 25.5, 0.4575, 34.25, -26.25, 0.4575, 29.5, -26.25, 0.4575, 26.5, -28.5, 0.4575, 26.25, -34.25, 0.4575, 29.5, -37.5, 0.4575, 32, -34.5, 0.4575, 32, -7.5, 0.4575, 32.25, -9.75, 0.4575, 32.5, -9.75, 0.4575, 35.5, -4.5, 0.4575, 35.5, -21.75, 0.4575, 29.5, -21.5, 0.4575, 31, -18.5, 0.4575, 31, -18.5, 0.4575, 26.5, -18.25, 0.4575, 32.5, -21.5, 0.4575, 37.75, -18.5, 0.4575, 37.75, -18.25, 0.4575, 35.5, -50.25, 0.4575, 34.5, -53.75, 0.4575, 34.5, -41.75, 0.4575, 37.5, -41.75, 0.4575, 34.5, -57.5, 0.4575, 37.5, -57.5, 0.4575, 34.5, -35.75, 0.4575, 45.5, -35.5, 0.4575, 46, -35, 0.4575, 42.5, -36.5, 0.4575, 42.25, -39.5, 0.4575, 45.5, -37.75, 0.4575, 34.5, -39.5, 0.4575, 37.75, -36.5, 0.4575, 37.75, -34.5, 0.4575, 37.5, 11.5, 0.4575, 36.25, 8.25, 0.4575, 36.5, 0.5, 0.4575, 36.5, 3.75, 0.4575, 39.5, 0.5, 0.4575, 41.75, 3.5, 0.4575, 41.75, 13.75, 0.4575, 39.5, 13.75, 0.4575, 36.5, 25.5, 0.4575, 36.25, 22.25, 0.4575, 36.5, 27.75, 0.4575, 39.5, 27.75, 0.4575, 36.5, 47.5, 0.4575, 39.5, 47.5, 0.4575, 36.5, -21.75, 0.4575, 42.5, -18.5, 0.4575, 45.5, -30.25, 0.4575, 45.5, -30.25, 0.4575, 42.5, 0.5, 0.4575, 60.25, 3.5, 0.4575, 60.25, -32.5, 0.4575, 45.75, -35.5, 0.4575, 54.25, -32.5, 0.4575, 54.25, -32.25, 0.4575, 56.5, -35.5, 0.4575, 59.5, -17.75, 0.4575, 59.5, -17.75, 0.4575, 56.5, -10.25, 0.4575, 65.5, -10.25, 0.4575, 62.5, -12.5, 0.4575, 62.25, -15.5, 0.4575, 59.75, -15.5, 0.4575, 65.5, -12.5, 0.4575, 56.5, 3.5, 0.4575, 62.25, 0.25, 0.4575, 62.5, 5.5, 0.4575, 65.5, 5.5, 0.4575, 62.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(4, 5, 3), PackedInt32Array(3, 5, 2), PackedInt32Array(9, 8, 5), PackedInt32Array(5, 8, 2), PackedInt32Array(3, 11, 4), PackedInt32Array(4, 11, 10), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(18, 17, 16), PackedInt32Array(16, 20, 19), PackedInt32Array(22, 21, 18), PackedInt32Array(16, 19, 18), PackedInt32Array(18, 19, 23), PackedInt32Array(18, 23, 22), PackedInt32Array(22, 25, 21), PackedInt32Array(21, 25, 24), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(1, 28, 0), PackedInt32Array(0, 28, 29), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 33), PackedInt32Array(6, 7, 30), PackedInt32Array(30, 7, 33), PackedInt32Array(34, 19, 20), PackedInt32Array(36, 35, 37), PackedInt32Array(37, 35, 34), PackedInt32Array(39, 38, 40), PackedInt32Array(40, 38, 37), PackedInt32Array(41, 40, 20), PackedInt32Array(20, 40, 34), PackedInt32Array(34, 40, 37), PackedInt32Array(43, 42, 44), PackedInt32Array(44, 42, 45), PackedInt32Array(36, 44, 35), PackedInt32Array(35, 44, 45), PackedInt32Array(47, 46, 48), PackedInt32Array(48, 46, 49), PackedInt32Array(27, 48, 26), PackedInt32Array(26, 48, 49), PackedInt32Array(52, 51, 50), PackedInt32Array(47, 53, 46), PackedInt32Array(46, 53, 50), PackedInt32Array(8, 9, 53), PackedInt32Array(53, 9, 52), PackedInt32Array(52, 50, 53), PackedInt32Array(31, 32, 54), PackedInt32Array(54, 32, 55), PackedInt32Array(59, 58, 56), PackedInt32Array(56, 58, 57), PackedInt32Array(42, 43, 60), PackedInt32Array(60, 43, 61), PackedInt32Array(63, 62, 39), PackedInt32Array(39, 62, 38), PackedInt32Array(67, 66, 64), PackedInt32Array(64, 66, 65), PackedInt32Array(69, 68, 70), PackedInt32Array(70, 68, 72), PackedInt32Array(70, 72, 71), PackedInt32Array(52, 71, 51), PackedInt32Array(51, 71, 73), PackedInt32Array(72, 73, 71), PackedInt32Array(75, 74, 68), PackedInt32Array(68, 74, 72), PackedInt32Array(70, 76, 69), PackedInt32Array(69, 76, 77), PackedInt32Array(54, 55, 76), PackedInt32Array(76, 55, 77), PackedInt32Array(79, 78, 77), PackedInt32Array(77, 78, 69), PackedInt32Array(82, 81, 80), PackedInt32Array(84, 83, 82), PackedInt32Array(86, 85, 80), PackedInt32Array(80, 85, 87), PackedInt32Array(80, 87, 82), PackedInt32Array(82, 87, 84), PackedInt32Array(84, 87, 79), PackedInt32Array(87, 78, 79), PackedInt32Array(84, 89, 83), PackedInt32Array(83, 89, 88), PackedInt32Array(88, 89, 90), PackedInt32Array(90, 89, 91), PackedInt32Array(92, 90, 93), PackedInt32Array(93, 90, 91), PackedInt32Array(95, 94, 96), PackedInt32Array(96, 94, 97), PackedInt32Array(99, 98, 97), PackedInt32Array(94, 100, 97), PackedInt32Array(97, 100, 101), PackedInt32Array(97, 101, 99), PackedInt32Array(103, 102, 104), PackedInt32Array(104, 102, 105), PackedInt32Array(104, 105, 85), PackedInt32Array(104, 85, 86), PackedInt32Array(75, 106, 74), PackedInt32Array(74, 106, 107), PackedInt32Array(105, 102, 106), PackedInt32Array(106, 102, 107), PackedInt32Array(109, 108, 110), PackedInt32Array(110, 108, 111), PackedInt32Array(113, 112, 114), PackedInt32Array(114, 112, 115), PackedInt32Array(118, 117, 116), PackedInt32Array(93, 111, 92), PackedInt32Array(92, 111, 116), PackedInt32Array(116, 111, 118), PackedInt32Array(118, 111, 119), PackedInt32Array(119, 111, 115), PackedInt32Array(115, 111, 108), PackedInt32Array(114, 115, 120), PackedInt32Array(120, 115, 108), PackedInt32Array(119, 121, 118), PackedInt32Array(110, 122, 109), PackedInt32Array(109, 122, 123), PackedInt32Array(60, 61, 122), PackedInt32Array(122, 61, 123), PackedInt32Array(95, 96, 123), PackedInt32Array(123, 96, 109), PackedInt32Array(127, 126, 124), PackedInt32Array(124, 126, 125), PackedInt32Array(121, 119, 128), PackedInt32Array(128, 130, 129), PackedInt32Array(121, 128, 131), PackedInt32Array(131, 128, 129), PackedInt32Array(133, 132, 134), PackedInt32Array(134, 132, 135), PackedInt32Array(135, 132, 136), PackedInt32Array(136, 132, 137), PackedInt32Array(135, 103, 134), PackedInt32Array(134, 103, 104), PackedInt32Array(113, 138, 112), PackedInt32Array(112, 138, 139), PackedInt32Array(141, 140, 138), PackedInt32Array(138, 140, 139), PackedInt32Array(144, 143, 142), PackedInt32Array(147, 146, 145), PackedInt32Array(145, 148, 142), PackedInt32Array(142, 148, 144), PackedInt32Array(142, 149, 145), PackedInt32Array(145, 149, 147), PackedInt32Array(151, 150, 152), PackedInt32Array(152, 150, 153), PackedInt32Array(154, 152, 155), PackedInt32Array(155, 152, 153), PackedInt32Array(155, 153, 144), PackedInt32Array(153, 143, 144), PackedInt32Array(157, 156, 158), PackedInt32Array(158, 156, 159), PackedInt32Array(154, 155, 156), PackedInt32Array(156, 155, 160), PackedInt32Array(160, 161, 159), PackedInt32Array(160, 159, 156), PackedInt32Array(133, 162, 132), PackedInt32Array(132, 162, 163), PackedInt32Array(165, 164, 163), PackedInt32Array(162, 129, 163), PackedInt32Array(163, 129, 130), PackedInt32Array(163, 130, 165), PackedInt32Array(168, 167, 166), PackedInt32Array(166, 167, 137), PackedInt32Array(137, 167, 136), PackedInt32Array(168, 166, 169), PackedInt32Array(169, 166, 171), PackedInt32Array(169, 171, 170), PackedInt32Array(172, 140, 141), PackedInt32Array(146, 147, 173), PackedInt32Array(174, 172, 175), PackedInt32Array(175, 172, 173), PackedInt32Array(172, 141, 173), PackedInt32Array(173, 141, 146), PackedInt32Array(150, 151, 176), PackedInt32Array(176, 151, 177), PackedInt32Array(157, 158, 178), PackedInt32Array(178, 158, 179), PackedInt32Array(181, 180, 182), PackedInt32Array(182, 180, 183), PackedInt32Array(185, 184, 183), PackedInt32Array(183, 184, 164), PackedInt32Array(182, 183, 165), PackedInt32Array(165, 183, 164), PackedInt32Array(187, 186, 188), PackedInt32Array(188, 186, 189), PackedInt32Array(174, 175, 186), PackedInt32Array(186, 175, 189), PackedInt32Array(191, 190, 192), PackedInt32Array(192, 190, 193), PackedInt32Array(180, 181, 190), PackedInt32Array(190, 181, 193), PackedInt32Array(192, 194, 191), PackedInt32Array(191, 194, 197), PackedInt32Array(191, 197, 196), PackedInt32Array(191, 196, 195), PackedInt32Array(194, 187, 197), PackedInt32Array(197, 187, 188), PackedInt32Array(171, 198, 170), PackedInt32Array(170, 198, 199), PackedInt32Array(201, 200, 198), PackedInt32Array(198, 200, 202), PackedInt32Array(202, 203, 199), PackedInt32Array(202, 199, 198), PackedInt32Array(206, 205, 204), PackedInt32Array(206, 204, 207), PackedInt32Array(207, 204, 208), PackedInt32Array(200, 201, 210), PackedInt32Array(210, 201, 209), PackedInt32Array(210, 209, 211), PackedInt32Array(211, 207, 210), PackedInt32Array(210, 207, 208), PackedInt32Array(184, 185, 209), PackedInt32Array(209, 185, 211), PackedInt32Array(211, 185, 212), PackedInt32Array(177, 213, 176), PackedInt32Array(176, 213, 214), PackedInt32Array(216, 215, 214), PackedInt32Array(218, 217, 216), PackedInt32Array(216, 217, 215), PackedInt32Array(220, 219, 213), PackedInt32Array(213, 219, 214), PackedInt32Array(214, 219, 216), PackedInt32Array(179, 221, 178), PackedInt32Array(178, 221, 222), PackedInt32Array(220, 222, 219), PackedInt32Array(219, 222, 223), PackedInt32Array(224, 223, 221), PackedInt32Array(221, 223, 222), PackedInt32Array(224, 226, 223), PackedInt32Array(223, 226, 225), PackedInt32Array(195, 196, 227), PackedInt32Array(227, 196, 228), PackedInt32Array(230, 227, 229), PackedInt32Array(229, 227, 228), PackedInt32Array(217, 218, 231), PackedInt32Array(231, 218, 232), PackedInt32Array(229, 233, 230), PackedInt32Array(230, 233, 206), PackedInt32Array(206, 233, 205), PackedInt32Array(234, 205, 235), PackedInt32Array(235, 205, 233), PackedInt32Array(235, 236, 234), PackedInt32Array(234, 236, 237), PackedInt32Array(239, 238, 236), PackedInt32Array(236, 238, 237), PackedInt32Array(242, 241, 240), PackedInt32Array(243, 238, 239), PackedInt32Array(240, 244, 242), PackedInt32Array(242, 244, 243), PackedInt32Array(239, 245, 243), PackedInt32Array(243, 245, 242), PackedInt32Array(232, 246, 231), PackedInt32Array(231, 246, 247), PackedInt32Array(241, 247, 240), PackedInt32Array(240, 247, 248), PackedInt32Array(249, 248, 246), PackedInt32Array(246, 248, 247)]
 
 [sub_resource type="Environment" id="Environment_8djc0"]
 
 [sub_resource type="Resource" id="Resource_esbd5"]
 script = ExtResource("8_4reng")
-time_stamp = 0.0
+time_stamp = 3.0
 enemy_scene = ExtResource("4_p83nl")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [sub_resource type="Resource" id="Resource_sp2ln"]
 script = ExtResource("8_4reng")
-time_stamp = 3.0
-enemy_scene = ExtResource("5_fc1d8")
+time_stamp = 10.0
+enemy_scene = ExtResource("4_p83nl")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [sub_resource type="Resource" id="Resource_eqiri"]
 script = ExtResource("8_4reng")
-time_stamp = 6.0
-enemy_scene = ExtResource("6_fc1d8")
+time_stamp = 12.0
+enemy_scene = ExtResource("4_p83nl")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [node name="World" type="Node3D"]
@@ -58,7 +47,7 @@ transform = Transform3D(1, 0, 0, 0, -0.696812, 0.717254, 0, 0.717254, 0.696812, 
 layers = 3
 
 [node name="Player" parent="." instance=ExtResource("1_osawv")]
-transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -11.942, 2.42957, -12.595)
+transform = Transform3D(-0.978646, 0, 0.205555, 0, 1, 0, -0.205555, 0, -0.978646, -3.54468, 4.67403, 0.810092)
 
 [node name="Controller" parent="." instance=ExtResource("2_d11ax")]
 unique_name_in_owner = true
@@ -68,195 +57,15 @@ unique_name_in_owner = true
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Environment"]
 navigation_mesh = SubResource("NavigationMesh_8djc0")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(29.9418, 0, 0, 0, 0.389, 0, 0, 0, 17.0348, -29.2664, 4.76837e-07, 9.665)
+[node name="Dungeon" parent="Environment/NavigationRegion3D" instance=ExtResource("12_sp2ln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55206, 0, 2.58694)
+
+[node name="StaticBody3D" parent="Environment/NavigationRegion3D/Dungeon/Cube-col" index="0" groups=["Terrain"]]
 collision_layer = 2
-metadata/_edit_group_ = true
+collision_mask = 0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D6" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(29.9418, 0, 0, 0, 0.389, 0, 0, 0, 38.1619, 0.349564, 0, 0.632023)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D6"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D6"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D4" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(31.8749, 0, 0, 0, 0.389, 0, 0, 0, 12.547, -29.2466, 0, -9.06439)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D4"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D4"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D5" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(8.64907, 0, 0, 0, 0.389, 0, 0, 0, 12.547, -33.2066, 0, -1.97967)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D5"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D5"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="Tunnel" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(4.04903, 0, 0, 0, 0.389, 0, 0, 0, 10.2654, -40.6271, 7.15369, -20.3682)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(0.0511315, 0, 0, 0, 20.4541, 0, 0, 0, 1, -0.457387, -9.21158, 0.00760263)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(0.0511315, 0, 0, 0, 20.4541, 0, 0, 0, 1, 0.467568, -9.21158, 0.00760263)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.459652, -8.52394, 0.000488281)
-shape = SubResource("BoxShape3D_ywvb4")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.474164, -8.52394, 0.000488281)
-shape = SubResource("BoxShape3D_ywvb4")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.4179, 0)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-skeleton = NodePath("")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.4179, 0)
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="Tunnel2" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(-0.0843018, 0, 10.2632, 0, 0.389, 0, -4.04816, 0, -0.213728, -48.6271, 7.15369, -28.5676)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(0.0511315, 0, 0, 0, 20.4541, 0, 0, 0, 1, -0.457387, -9.21158, 0.00760263)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(0.0511315, 0, 0, 0, 20.4541, 0, 0, 0, 1, 0.467568, -9.21158, 0.00760263)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.459652, -8.52394, 0.000488281)
-shape = SubResource("BoxShape3D_ywvb4")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.474164, -8.52394, 0.000488281)
-shape = SubResource("BoxShape3D_ywvb4")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(1, 0, -1.11759e-08, 0, 1, 0, 0, 0, 1, 0, -18.3989, 0)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-skeleton = NodePath("")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Environment/NavigationRegion3D/Tunnel2"]
-transform = Transform3D(1, 0, -1.11759e-08, 0, 1, 0, 0, 0, 1, 0, -18.3989, 0)
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D8" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(-2.64644e-07, 0, 7.00556, 0, 0.389, 0, -6.05435, 0, -3.06223e-07, -41.2066, 0, -27.6355)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D8"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.77636e-15, 0, 0.99, 0, 0, 0.0285488)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D8"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D9" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(-1.1115e-06, 0, 7.00556, 0, 0.389, 0, -25.4283, 0, -3.06223e-07, -57.2066, 0, -17.6355)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D9"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.77636e-15, 0, 0.99, 0, 0, 0.0285488)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D9"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D10" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(-3.33451e-07, 0, 9.52757, 0, 0.389, 0, -7.62848, 0, -4.16463e-07, -49.2066, 0, -9.63554)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D10"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.77636e-15, 0, 0.99, 0, 0, 0.0285488)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D10"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="StaticBody3D3" type="StaticBody3D" parent="Environment/NavigationRegion3D" groups=["Terrain"]]
-transform = Transform3D(3.51288, 0, 0, 0, -7.83336, 0, 0, 0, 2.61405, 0.0750593, 3.31891, 2.21386)
-collision_layer = 2
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/NavigationRegion3D/StaticBody3D3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00141023, -0.0223864, 0.000293493)
-material_override = SubResource("StandardMaterial3D_d11ax")
-mesh = SubResource("BoxMesh_d11ax")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/NavigationRegion3D/StaticBody3D3"]
-shape = SubResource("BoxShape3D_8djc0")
-
-[node name="GridMap" type="GridMap" parent="Environment/NavigationRegion3D"]
-mesh_library = ExtResource("12_sp2ln")
-cell_size = Vector3(2, 0.015, 2)
-collision_layer = 2
-collision_mask = 15
-data = {
-"cells": PackedInt32Array(65512, 65520, 1441792, 65513, 65520, 1441792, 65514, 65520, 0, 65515, 65520, 0, 4259824, 65518, 1, 4259824, 65517, 1, 4259824, 65516, 1, 8454128, 65518, 1, 8454128, 65517, 1, 8454128, 65516, 1, 12648432, 65518, 1, 12648432, 65517, 1, 12648432, 65516, 1, 16842736, 65518, 1, 16842736, 65517, 1, 16842736, 65516, 1, 65522, 65528, 0, 65522, 65527, 0, 65522, 65526, 0, 65522, 65525, 0, 65523, 65525, 0, 65523, 65526, 0, 65523, 65527, 0, 65523, 65528, 0, 65524, 65527, 0, 65524, 65526, 0, 65524, 65525, 0, 65524, 65528, 0, 65525, 65528, 0, 65525, 65527, 0, 65525, 65526, 0, 65525, 65525, 0, 65523, 65524, 0, 65522, 65524, 0, 65524, 65524, 0, 65525, 65524, 0, 65519, 65527, 0, 65519, 65528, 0, 65519, 65526, 0)
-}
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+[node name="CollisionShape3D" parent="Environment/NavigationRegion3D/Dungeon/Cube-col/StaticBody3D" index="0"]
+debug_color = Color(0, 0.6, 0.701961, 1)
 
 [node name="Enemies" type="Node3D" parent="."]
 
@@ -270,7 +79,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.76331, 1.68021, 9.68494)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.36493, 1.68021, 9.68494)
 
 [node name="Treasure" parent="." instance=ExtResource("4_ysegl")]
-transform = Transform3D(-0.577473, 0, -0.81641, 0, 1, 0, 0.81641, 0, -0.577473, -21.7698, 0.82484, 6.08124)
+transform = Transform3D(-0.00434602, 0, 0.999991, 0, 1, 0, -0.999991, 0, -0.00434602, -28.5006, 0.455556, 2.96192)
 
 [node name="Sentry" parent="." instance=ExtResource("8_m7av2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.9606, 0.703526, -10.8677)
@@ -281,5 +90,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.4413, 1.15932, -11.3387)
 [node name="Spawners" type="Node3D" parent="."]
 
 [node name="Spawner" parent="Spawners" instance=ExtResource("7_fc1d8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7879, 4.50847, -9.30049)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7455, 5.95, 67.038)
 spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_esbd5"), SubResource("Resource_sp2ln"), SubResource("Resource_eqiri")])
+
+[node name="3DCursor" parent="." instance=ExtResource("11_sp2ln")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7455, -0.0500011, 67.038)
+
+[editable path="Environment/NavigationRegion3D/Dungeon"]
