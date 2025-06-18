@@ -24,11 +24,13 @@ func _ready() -> void:
 	add_state("idle")
 	add_state("walk")
 	add_state("hurt")
+	add_state("stalk")
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
 	if [fsm_anger.states.angered, fsm_anger.states.treasure_seeking,
-	fsm_anger.states.angered_sentry].has(fsm_anger.state):
+	fsm_anger.states.angered_sentry, fsm_anger.states.stalk, fsm_anger.states.assassinate,
+	].has(fsm_anger.state):
 		if ![states.hurt].has(state):
 			direction = nav.get_next_path_position() - parent.global_position
 			direction = direction.normalized()
@@ -49,6 +51,7 @@ func _get_transition(delta):
 		states.hurt:
 			if tmr_hurt_duration.is_stopped():
 				return states.idle
+			
 
 func _enter_state(new_state,old_state):
 	match new_state:

@@ -1,13 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://bgoocti4ymmbp"]
+[gd_scene load_steps=5 format=3 uid="uid://bgoocti4ymmbp"]
 
 [ext_resource type="PackedScene" uid="uid://bwqj00bjpnf7v" path="res://Objects/Enemy/Enemy.tscn" id="1_xc83a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xc83a"]
 albedo_color = Color(0.0109926, 0.0589776, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljjw6"]
+albedo_color = Color(0.321055, 0.498233, 0.328795, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ydy4u"]
+material = SubResource("StandardMaterial3D_ljjw6")
+
 [node name="Rogue" instance=ExtResource("1_xc83a")]
+collision_layer = 0
+collision_mask = 14
+HP = 30
+SPEED = 11
+damage_dealt = 12
+knockback_strength = 20
 is_rogue = true
 
 [node name="MeshInstance3D" parent="." index="1"]
 transform = Transform3D(0.785, 0, 0, 0, 1.2, 0, 0, 0, 0.75, 0, 0.135, 0)
 material_override = SubResource("StandardMaterial3D_xc83a")
+
+[node name="areaAttack" parent="." index="6"]
+unique_name_in_owner = true
+collision_layer = 0
+
+[node name="lblHP" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49552, 0)
+
+[node name="MiniMapDot" parent="." index="8"]
+mesh = SubResource("PlaneMesh_ydy4u")

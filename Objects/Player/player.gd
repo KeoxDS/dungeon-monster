@@ -4,8 +4,8 @@ extends CharacterBody3D
 const MOUSE_SENS = 0.3
 var HP = 50
 var hp
-var gold = 120
-var sentries = 2
+var gold = 0
+var sentries = 0
 var is_shopping = false
 ## Imports
 @onready var head: Node3D = $Head
@@ -60,8 +60,8 @@ func _physics_process(delta: float) -> void:
 		die()
 func take_damage(damage, knockback_direction, knockback_strength):
 	hp -= damage
-	velocity = knockback_direction * knockback_strength
 	fsm_move.set_state(fsm_move.states.hurt)
+	velocity = knockback_direction * knockback_strength 
 	if hp<= 0:
 		die()
 

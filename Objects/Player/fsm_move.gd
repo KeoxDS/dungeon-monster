@@ -26,21 +26,22 @@ func _ready() -> void:
 	call_deferred("set_state", states.idle)
 
 func _handle_movement(delta):
-	# Get Input Direction
-	input_dir = Input.get_vector("mv_left", "mv_right", "mv_forward", "mv_backward")
-	
-	# Change smoothly the direction we are heading. While the player is on floor let the direction change
-	# faster, if the player is in the air, change it slower.
-	if parent.is_on_floor():
-		direction = lerp(direction,(parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),delta * lerp_speed)
-	else:
-		if input_dir != Vector2.ZERO: # If we are holding any button down we can have some control in the air
-			direction = lerp(direction,(parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),delta * air_lerp_speed)
-	
-	# Apply direction
-	var acceleration = delta * lerp_speed * 2
-	parent.velocity.x = direction.x * speed_crt
-	parent.velocity.z = direction.z * speed_crt
+	if ![states.hurt].has(state):
+		# Get Input Direction
+		input_dir = Input.get_vector("mv_left", "mv_right", "mv_forward", "mv_backward")
+		
+		# Change smoothly the direction we are heading. While the player is on floor let the direction change
+		# faster, if the player is in the air, change it slower.
+		if parent.is_on_floor():
+			direction = lerp(direction,(parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),delta * lerp_speed)
+		else:
+			if input_dir != Vector2.ZERO: # If we are holding any button down we can have some control in the air
+				direction = lerp(direction,(parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),delta * air_lerp_speed)
+		
+		# Apply direction
+		var acceleration = delta * lerp_speed * 2
+		parent.velocity.x = move_toward(parent.velocity.x,direction.x * speed_crt,acceleration)
+		parent.velocity.z = move_toward(parent.velocity.z,direction.z * speed_crt,acceleration)
 	parent.move_and_slide()
 
 func _handle_gravity(delta):

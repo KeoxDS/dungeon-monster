@@ -1,9 +1,9 @@
 extends Node3D
 
-var hp = 100
+var hp = 200
 var enemies_in_range := []
 var can_take_damage = false
-var damage = 5
+var damage = 1
 @onready var tmr_damage_tick: Timer = $tmrDamageTick
 @onready var world: Node3D = $".."
 

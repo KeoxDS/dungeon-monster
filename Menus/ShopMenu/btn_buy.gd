@@ -7,7 +7,7 @@ enum Items {sword, bow, sentry, health}
 @export var item_type :Items
 @export var price :int
 
-@export var damage: float
+@export var damage: int
 @export var speed: float
 @export var knockback: float
 @export var projectile_speed: float

@@ -7,8 +7,8 @@ size = Vector3(0.509778, 0.466211, 1.42519)
 
 [node name="Pellet" instance=ExtResource("1_3pj3v")]
 speed = 120.0
-knockback_strength = 0
-damage = 3
+knockback_strength = 1
+damage = 4
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0212253, 0.0258201, -0.054542)

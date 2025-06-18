@@ -1,0 +1,160 @@
+[gd_scene load_steps=7 format=3 uid="uid://d227ppxnolnhk"]
+
+[ext_resource type="Script" uid="uid://ehtiqky23uwq" path="res://AbstractScripts/controller.gd" id="1_invsn"]
+[ext_resource type="PackedScene" uid="uid://brxh6a0ow61ma" path="res://Menus/PauseMenu.tscn" id="2_n0uvb"]
+[ext_resource type="Script" uid="uid://bv7hf65r57utf" path="res://Menus/pause_menu.gd" id="3_g32us"]
+[ext_resource type="PackedScene" uid="uid://ha4hrhwxptxw" path="res://Menus/ShopMenu/ShopMenu.tscn" id="4_mai7b"]
+[ext_resource type="Script" uid="uid://cta6jamacq5ox" path="res://AbstractScripts/fsm_menus.gd" id="5_pb3bj"]
+[ext_resource type="PackedScene" uid="uid://cr3ll1k6x4s3q" path="res://Menus/SentryMenu/SentryMenu.tscn" id="6_d0cpp"]
+
+[node name="Controller" type="Node"]
+process_mode = 3
+script = ExtResource("1_invsn")
+
+[node name="fsmMenus" type="Node" parent="."]
+script = ExtResource("5_pb3bj")
+
+[node name="PauseMenu" parent="." instance=ExtResource("2_n0uvb")]
+visible = false
+script = ExtResource("3_g32us")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="btnBack" type="Button" parent="PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="btnQuit" type="Button" parent="PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="ShopMenu" parent="." instance=ExtResource("4_mai7b")]
+visible = false
+
+[node name="SentryMenu" parent="." instance=ExtResource("6_d0cpp")]
+visible = false
+
+[node name="lblReady" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Press F4 to begin the wave"
+
+[node name="GameWon" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GameWon"]
+modulate = Color(0.34902, 1, 0.466667, 0.6)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="GameWon"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -72.0
+offset_right = 80.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "You Won The WAVE!"
+
+[node name="btnRestart" type="Button" parent="GameWon"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 56.0
+offset_right = 22.0
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
+[node name="GameLost" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GameLost"]
+modulate = Color(1, 0.156863, 0.466667, 0.811765)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="GameLost"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -72.0
+offset_right = 80.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "You lost the wave..."
+
+[node name="btnRestart" type="Button" parent="GameLost"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 56.0
+offset_right = 22.0
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
+[connection signal="pressed" from="PauseMenu/VBoxContainer/btnBack" to="fsmMenus" method="_on_btn_back_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/btnQuit" to="PauseMenu" method="_on_btn_quit_pressed"]
+[connection signal="pressed" from="GameWon/btnRestart" to="." method="_on_btn_restart_pressed"]
+[connection signal="pressed" from="GameLost/btnRestart" to="." method="_on_btn_restart_pressed"]

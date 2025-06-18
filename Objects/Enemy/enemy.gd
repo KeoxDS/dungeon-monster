@@ -5,6 +5,8 @@ extends CharacterBody3D
 @export var HP := 25
 @export var can_shoot = false
 @export var SPEED = 5
+@export var damage_dealt = 5
+@export var knockback_strength = 15
 var hp
 ## Special Cases
 @export var is_rogue := false
@@ -34,6 +36,7 @@ func take_damage(damage, knockback_direction, knockback_strength):
 		die()
 
 func die():
+	
 	var coin = GOLD_COIN.instantiate()
 	get_parent().add_child(coin)
 	coin.global_position = global_position
@@ -41,7 +44,9 @@ func die():
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20:
-		queue_free()
+		if [fsm_anger.states.angered].has(fsm_anger.state):
+			fsm_anger.target.add_gold(2)
+			queue_free()
 	if can_shoot:
 		if world.player.global_position.distance_to(global_position) < 50:
 			shoot()
@@ -63,7 +68,7 @@ func shoot():
 	
 func _on_area_attack_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
-		body.take_damage(5,fsm_move.direction, 15)
+		body.take_damage(damage_dealt,fsm_move.direction, knockback_strength)
 	pass # Replace with function body.
 
 

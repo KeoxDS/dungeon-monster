@@ -16,7 +16,6 @@ var can_take_damage := false
 
 func _ready() -> void:
 	hp = HP
-	print("Sentry" + str(global_position))
 
 func take_damage(damage):
 	hp -= damage * enemies_in_range.size()
@@ -49,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			head.look_at(closest_enemy.global_position)
 			if tmr_shoot_cooldown.is_stopped():
 				shoot(closest_enemy)
-				tmr_shoot_cooldown.start(0.7)
+				tmr_shoot_cooldown.start()
 	else:
 		head.look_at(Vector3(0,0,0))
 		#$Head/MeshInstance3D2.rotate_z(0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c2hkbpdjvey27"]
+[gd_scene load_steps=9 format=3 uid="uid://c2hkbpdjvey27"]
 
 [ext_resource type="Script" uid="uid://b2avjmvoaenff" path="res://Objects/Traps/sentry.gd" id="1_tr3xy"]
 
@@ -21,6 +21,12 @@ radius = 14.7163
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tr3xy"]
 radius = 0.692839
 height = 1.43699
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tr3xy"]
+albedo_color = Color(0.796813, 0.735809, 0.606496, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gp4nq"]
+material = SubResource("StandardMaterial3D_tr3xy")
 
 [node name="Sentry" type="CharacterBody3D" groups=["Sentries"]]
 collision_layer = 8
@@ -45,6 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.164841, 0)
 shape = SubResource("CylinderShape3D_n26cx")
 
 [node name="tmrShootCooldown" type="Timer" parent="."]
+wait_time = 0.7
 one_shot = true
 autostart = true
 
@@ -70,6 +77,11 @@ shape = SubResource("CapsuleShape3D_tr3xy")
 
 [node name="tmrDamageTick" type="Timer" parent="."]
 one_shot = true
+
+[node name="MiniMapDot" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 12, 0)
+layers = 4
+mesh = SubResource("PlaneMesh_gp4nq")
 
 [connection signal="body_entered" from="areaDetect" to="." method="_on_area_detect_body_entered"]
 [connection signal="body_exited" from="areaDetect" to="." method="_on_area_detect_body_exited"]

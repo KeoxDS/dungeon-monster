@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bwqj00bjpnf7v"]
+[gd_scene load_steps=11 format=3 uid="uid://bwqj00bjpnf7v"]
 
 [ext_resource type="Script" uid="uid://br5cgclbq76ph" path="res://Objects/Enemy/fsm_move.gd" id="1_3atba"]
 [ext_resource type="Script" uid="uid://cfj503g6o43cy" path="res://Objects/Enemy/enemy.gd" id="1_s4hkw"]
@@ -18,6 +18,11 @@ radius = 8.88035
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8je80"]
 radius = 0.661338
 height = 1.43812
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b872d"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8je80"]
+material = SubResource("StandardMaterial3D_b872d")
 
 [node name="Enemy" type="CharacterBody3D" groups=["Enemies"]]
 collision_layer = 4
@@ -64,6 +69,11 @@ shape = SubResource("CapsuleShape3D_8je80")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10793, 0)
 billboard = 1
 text = "HP: "
+
+[node name="MiniMapDot" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 12, 0)
+layers = 4
+mesh = SubResource("PlaneMesh_8je80")
 
 [connection signal="timeout" from="Timers/tmrShootCooldown" to="." method="_on_tmr_shoot_cooldown_timeout"]
 [connection signal="body_entered" from="areaDetect" to="StateMachines/fsmAnger" method="_on_area_detect_body_entered"]

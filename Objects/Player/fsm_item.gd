@@ -4,11 +4,11 @@ extends "res://AbstractScripts/state_machine.gd"
 @onready var bow: Node3D = $"../../Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Bow"
 @onready var sentry: Node3D = $"../../Head/Camera3D/SubViewportContainer/SubViewport/CameraViewModel/Sentry"
 @onready var weapons = [sword,bow,sentry]
-var sword_damage = 5
-var sword_speed = 0.2
-var sword_knockback = 5
+var sword_damage = 4
+var sword_speed = 0.4
+var sword_knockback = 4
 
-var bow_speed = 0.4
+var bow_speed = 1
 var arrow_damage = 5
 var arrow_speed = 30
 var arrow_knockback = 5

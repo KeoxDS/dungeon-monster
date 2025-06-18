@@ -83,7 +83,6 @@ func place_sentry(is_moved):
 	if is_moved:
 		sentry.hp = fsm_item.moved_sentry_hp
 		fsm_item.set_state(fsm_item.states.melee)
-	print(sentry.global_position)
 
 func _on_anim_attacks_animation_finished(anim_name: StringName) -> void:
 	anim_attacks.play("RESET")

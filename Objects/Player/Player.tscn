@@ -115,7 +115,7 @@ target_position = Vector3(0, -1.5, 0)
 collision_mask = 8
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
-cull_mask = 1048573
+cull_mask = 1048569
 current = true
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Head/Camera3D"]
@@ -286,8 +286,8 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Respawning in: "
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 2.04438, 0)
+[node name="MiniMapDot" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 12, 0)
 layers = 4
 mesh = SubResource("PlaneMesh_b872d")
 

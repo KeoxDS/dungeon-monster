@@ -1,8 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://drnxj5a2cui4d"]
+[gd_scene load_steps=4 format=3 uid="uid://drnxj5a2cui4d"]
 
 [ext_resource type="PackedScene" uid="uid://bwqj00bjpnf7v" path="res://Objects/Enemy/Enemy.tscn" id="1_hbqmb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwnu1"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tnlig"]
+material = SubResource("StandardMaterial3D_mwnu1")
 
 [node name="Knight" instance=ExtResource("1_hbqmb")]
 
 [node name="areaAttack" parent="." index="6"]
 collision_mask = 9
+
+[node name="MiniMapDot" parent="." index="8"]
+mesh = SubResource("PlaneMesh_tnlig")
