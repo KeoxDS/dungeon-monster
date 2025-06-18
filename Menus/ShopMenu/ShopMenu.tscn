@@ -91,7 +91,5 @@ layout_mode = 2
 item_type = 3
 price = 5
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/btnBuySword1" to="." method="_on_btn_buy_sword_1_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer2/btnBuyBow1" to="." method="_on_btn_buy_bow_1_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer3/btnSentry" to="." method="_on_btn_buy_bow_1_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer3/btnHealth" to="." method="_on_btn_buy_bow_1_pressed"]

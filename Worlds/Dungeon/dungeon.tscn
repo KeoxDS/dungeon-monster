@@ -7,6 +7,3 @@
 [node name="StaticBody3D" parent="Cube-col" index="0"]
 collision_layer = 2
 collision_mask = 0
-
-[node name="CollisionShape3D" parent="Cube-col/StaticBody3D" index="0"]
-debug_color = Color(4.62055e-06, 0.59384, 0.742699, 1)

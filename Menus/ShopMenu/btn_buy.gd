@@ -42,9 +42,13 @@ func _on_pressed() -> void:
 				player.fsm_item.sword_damage = damage
 				player.fsm_item.sword_speed = speed
 				player.fsm_item.sword_knockback = knockback
+				if item_tier == Tiers.stone:
+					shop_menu.unlock(shop_menu.btn_buy_sword2)
 			Items.bow:
 				player.fsm_item.arrow_damage = damage
 				player.fsm_item.bow_speed = speed
 				player.fsm_item.arrow_speed = projectile_speed
 				player.fsm_item.arrow_knockback = knockback
+				if item_tier == Tiers.stone:
+					shop_menu.unlock(shop_menu.btn_buy_bow2)
 		player.fsm_item.buy_new_tier(item_name,tier_name)

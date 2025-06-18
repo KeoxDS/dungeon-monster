@@ -4,7 +4,7 @@ extends CharacterBody3D
 const MOUSE_SENS = 0.3
 var HP = 50
 var hp
-var gold = 12
+var gold = 120
 var sentries = 2
 var is_shopping = false
 ## Imports
@@ -37,6 +37,7 @@ func respawn():
 	world.death_camera.current = false
 	camera.current = true
 	camera_view_model.current = true
+	hp = HP
 
 func _input(event: InputEvent) -> void:
 	# Mouse Movement

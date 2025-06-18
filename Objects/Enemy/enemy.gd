@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var can_shoot = false
 @export var SPEED = 5
 var hp
+## Special Cases
+@export var is_rogue := false
 ## Imports
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_anger: Node3D = $StateMachines/fsmAnger
