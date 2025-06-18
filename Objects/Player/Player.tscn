@@ -86,6 +86,7 @@ material = SubResource("StandardMaterial3D_b872d")
 
 [node name="Player" type="CharacterBody3D" groups=["Player"]]
 collision_mask = 14
+floor_snap_length = 1.0
 safe_margin = 0.15
 script = ExtResource("1_oansn")
 
