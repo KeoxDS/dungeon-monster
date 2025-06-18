@@ -3,7 +3,7 @@ extends "res://AbstractScripts/state_machine.gd"
 ## Speeds
 var speed_crt = 5.0
 const SPEED_WALK = 5.0
-const SPEED_SPRINT = 9.0
+const SPEED_SPRINT = 10.0
 const JUMP_HEIGHT = 5.0
 ## Physics
 var lerp_speed = 10.0
@@ -38,8 +38,8 @@ func _handle_movement(delta):
 	
 	# Apply direction
 	var acceleration = delta * lerp_speed * 2
-	parent.velocity.x = move_toward(parent.velocity.x, direction.x * speed_crt, acceleration)
-	parent.velocity.z = move_toward(parent.velocity.z, direction.z * speed_crt, acceleration)
+	parent.velocity.x = direction.x * speed_crt
+	parent.velocity.z = direction.z * speed_crt
 	parent.move_and_slide()
 
 func _handle_gravity(delta):
