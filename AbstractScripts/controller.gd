@@ -11,7 +11,7 @@ var is_shopping = false
 
 var wave_active: bool = false
 var wave_timer: float = 0.0
-var wave1_duration: float = 160.0
+var wave1_duration: float = 300.0
 
 
 

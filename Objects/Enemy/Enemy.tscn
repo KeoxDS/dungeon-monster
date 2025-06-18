@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://d2jtv3tykpca0" path="res://Objects/Enemy/fsm_anger.gd" id="3_8je80"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_klyfy"]
-height = 2.00806
+radius = 0.522629
+height = 1.9323
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3atba"]
 albedo_color = Color(1, 0.160784, 0.156863, 1)
@@ -16,8 +17,8 @@ albedo_color = Color(1, 0.160784, 0.156863, 1)
 radius = 8.88035
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8je80"]
-radius = 0.661338
-height = 1.43812
+radius = 0.577836
+height = 1.39558
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b872d"]
 

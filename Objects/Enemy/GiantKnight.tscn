@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://d346vummguf1"]
+
+[ext_resource type="PackedScene" uid="uid://bwqj00bjpnf7v" path="res://Objects/Enemy/Enemy.tscn" id="1_ncpdt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ncpdt"]
+radius = 1.01423
+height = 2.48554
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_28jdr"]
+radius = 1.09518
+height = 2.19037
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ncpdt"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_28jdr"]
+material = SubResource("StandardMaterial3D_ncpdt")
+
+[node name="GiantKnight" instance=ExtResource("1_ncpdt")]
+HP = 150
+SPEED = 3
+damage_dealt = 10
+knockback_strength = 30
+gold_dropped = 6
+knockback_resistance = 99
+
+[node name="CollisionShape3D" parent="." index="0"]
+shape = SubResource("CapsuleShape3D_ncpdt")
+
+[node name="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(2, 0, 0, 0, 1.2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="areaAttack" index="0"]
+shape = SubResource("CapsuleShape3D_28jdr")
+
+[node name="lblHP" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3584, 0)
+
+[node name="MiniMapDot" parent="." index="8"]
+transform = Transform3D(1.41421, 0, -1.41421, 0, 1, 0, 1.41421, 0, 1.41421, 0, 12, 0)
+mesh = SubResource("PlaneMesh_28jdr")

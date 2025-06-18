@@ -13,6 +13,7 @@ material = SubResource("StandardMaterial3D_81mwj")
 
 [node name="Mage" instance=ExtResource("1_bdxdc")]
 can_shoot = true
+gold_dropped = 2
 
 [node name="MeshInstance3D" parent="." index="1"]
 material_override = SubResource("StandardMaterial3D_bdxdc")

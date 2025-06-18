@@ -5,7 +5,7 @@ const MOUSE_SENS = 0.3
 var HP = 50
 var hp
 var gold = 0
-var sentries = 0
+var sentries = 2
 var is_shopping = false
 ## Imports
 @onready var head: Node3D = $Head

@@ -77,7 +77,8 @@ func shoot(target):
 
 func _on_area_detect_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemies"):
-		enemies_in_firing_range.append(body)
+		if !body.is_rogue: #rogue is too mysterious for the sentry
+			enemies_in_firing_range.append(body)
 
 
 func _on_area_detect_body_exited(body: Node3D) -> void:

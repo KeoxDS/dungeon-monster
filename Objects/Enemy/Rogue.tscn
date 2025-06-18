@@ -14,11 +14,13 @@ material = SubResource("StandardMaterial3D_ljjw6")
 [node name="Rogue" instance=ExtResource("1_xc83a")]
 collision_layer = 0
 collision_mask = 14
-HP = 30
+HP = 50
 SPEED = 11
 damage_dealt = 12
 knockback_strength = 20
+gold_dropped = 6
 is_rogue = true
+knockback_resistance = 99
 
 [node name="MeshInstance3D" parent="." index="1"]
 transform = Transform3D(0.785, 0, 0, 0, 1.2, 0, 0, 0, 0.75, 0, 0.135, 0)

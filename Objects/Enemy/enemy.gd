@@ -7,9 +7,12 @@ extends CharacterBody3D
 @export var SPEED = 5
 @export var damage_dealt = 5
 @export var knockback_strength = 15
+@export var gold_dropped = 1
+
 var hp
 ## Special Cases
 @export var is_rogue := false
+@export var knockback_resistance := 1
 ## Imports
 @onready var fsm_move: Node3D = $StateMachines/fsmMove
 @onready var fsm_anger: Node3D = $StateMachines/fsmAnger
@@ -30,22 +33,26 @@ func _ready() -> void:
 func take_damage(damage, knockback_direction, knockback_strength):
 	fsm_move.set_state(fsm_move.states.hurt)
 	hp -= damage
-	if knockback_strength > 0:
-		velocity = knockback_direction * knockback_strength
+	if knockback_strength > 0 and knockback_resistance < 10:
+		velocity = knockback_direction * knockback_strength / knockback_resistance
 	if hp <= 0:
 		die()
 
 func die():
-	
-	var coin = GOLD_COIN.instantiate()
-	get_parent().add_child(coin)
-	coin.global_position = global_position
+	var scatter_radius = 1
+	for amount in gold_dropped:
+		var coin = GOLD_COIN.instantiate()
+		get_parent().add_child(coin)
+		var offset = Vector3.ZERO
+		offset.x = randf_range(-scatter_radius, scatter_radius)
+		offset.z = randf_range(-scatter_radius, scatter_radius)
+		coin.global_position = global_position + offset
 	queue_free()
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20:
 		if [fsm_anger.states.angered].has(fsm_anger.state):
-			fsm_anger.target.add_gold(2)
+			fsm_anger.target.add_gold(gold_dropped * 2)
 			queue_free()
 	if can_shoot:
 		if world.player.global_position.distance_to(global_position) < 50:

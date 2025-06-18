@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bm26ugbt3b034" path="res://Objects/Projectiles/arrow.gd" id="1_qoee7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7a3wf"]
-size = Vector3(0.4, 0.4, 2)
+size = Vector3(0.4, 0.4, 1.07672)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7a3wf"]
 
@@ -12,7 +12,7 @@ collision_mask = 6
 script = ExtResource("1_qoee7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0114658, 0.0157615, -0.02179)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0114658, 0.0157615, 0.0473934)
 shape = SubResource("BoxShape3D_7a3wf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
