@@ -14,6 +14,8 @@ var can_take_damage := false
 @onready var tmr_damage_tick: Timer = $tmrDamageTick
 @onready var lbl_interact: Label3D = $lblInteract
 var player_is_looking = false
+@onready var muzzle: Marker3D = $Muzzle
+@onready var rc_detect_enemy: RayCast3D = $Muzzle/rcDetectEnemy
 
 func _ready() -> void:
 	hp = HP
@@ -47,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		var closest_enemy = get_closest_entity(enemies_in_firing_range)
 		if is_instance_valid(closest_enemy):
 			head.look_at(closest_enemy.global_position)
-			if tmr_shoot_cooldown.is_stopped():
+			if tmr_shoot_cooldown.is_stopped() and has_line_of_sight(closest_enemy):
 				shoot(closest_enemy)
 				tmr_shoot_cooldown.start()
 	else:
@@ -65,7 +67,14 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-
+func has_line_of_sight(target: Node3D) -> bool:
+	rc_detect_enemy.target_position = rc_detect_enemy.to_local(target.global_position)
+	rc_detect_enemy.force_raycast_update()
+	# If the raycast is colliding with something (which can only be terrain, then the line of sight is blocked.
+	if rc_detect_enemy.is_colliding():
+		return false # Blocked by terrain
+	# If it's not colliding, the path is clear.
+	return true
 
 func shoot(target):
 	var projectile = ARROW.instantiate()
@@ -74,6 +83,8 @@ func shoot(target):
 	projectile.direction = (target.global_position - global_position).normalized()
 	projectile.shooter = self
 	projectile.is_sentry_bullet = true
+
+
 
 
 func _on_area_detect_body_entered(body: Node3D) -> void:

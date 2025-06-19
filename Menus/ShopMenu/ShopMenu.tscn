@@ -78,10 +78,10 @@ disabled = true
 item_tier = 1
 item_type = 1
 price = 12
-damage = 8
+damage = 13
 speed = 0.5
-knockback = 20.0
-projectile_speed = 65.0
+knockback = 11.0
+projectile_speed = 70.0
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer"]
 layout_mode = 2

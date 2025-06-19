@@ -5,7 +5,7 @@ const MOUSE_SENS = 0.3
 var HP = 50
 var hp
 var gold = 0
-var sentries = 1
+var sentries = 0
 var is_shopping = false
 ## Imports
 @onready var head: Node3D = $Head
@@ -29,7 +29,6 @@ var is_shopping = false
 func _ready():
 	hp = HP
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED # Make the cursor not leave the screen
-	viewmodel_viewport.size = DisplayServer.window_get_size()
 
 func respawn():
 	fsm_move.set_state(fsm_move.states.idle)

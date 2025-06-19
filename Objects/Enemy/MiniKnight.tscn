@@ -12,8 +12,8 @@ albedo_color = Color(1, 0.239216, 1, 1)
 material = SubResource("StandardMaterial3D_cqf2o")
 
 [node name="MiniKnight" instance=ExtResource("1_cqf2o")]
-HP = 30
-SPEED = 10
+HP = 40
+SPEED = 11
 gold_dropped = 2
 knockback_resistance = 99
 

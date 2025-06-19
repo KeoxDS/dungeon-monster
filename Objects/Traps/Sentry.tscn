@@ -37,6 +37,10 @@ script = ExtResource("1_tr3xy")
 [node name="Muzzle" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.436919, 0)
 
+[node name="rcDetectEnemy" type="RayCast3D" parent="Muzzle"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+collision_mask = 2
+
 [node name="Head" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Head"]
