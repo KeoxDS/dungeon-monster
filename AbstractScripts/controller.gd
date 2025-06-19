@@ -11,7 +11,7 @@ var is_shopping = false
 
 var wave_active: bool = false
 var wave_timer: float = 0.0
-var wave1_duration: float = 300.0
+var wave1_duration: float = 330.0
 
 
 
@@ -39,7 +39,8 @@ func _process(delta: float) -> void:
 		return
 	if wave_timer >= wave1_duration:
 		fsm_menus.set_state(fsm_menus.states.game_won)
-	wave_timer += delta
+	if [fsm_menus.states.normal].has(fsm_menus.state):
+		wave_timer += delta
 	
 
 

@@ -35,5 +35,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13698, 0)
 billboard = 1
 text = "SHOP"
 
+[node name="lblTab" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34421, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+render_priority = 3
+text = "Press \"E\" to interact."
+
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

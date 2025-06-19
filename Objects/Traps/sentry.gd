@@ -12,7 +12,8 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var enemies_in_range := []
 var can_take_damage := false
 @onready var tmr_damage_tick: Timer = $tmrDamageTick
-
+@onready var lbl_interact: Label3D = $lblInteract
+var player_is_looking = false
 
 func _ready() -> void:
 	hp = HP

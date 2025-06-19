@@ -54,6 +54,7 @@ func _enter_state(new_state,old_state):
 		states.game_lost:
 			view_basic_menu($"../GameLost")
 
+
 func view_basic_menu(menu):
 	menu.visible = true
 	get_tree().paused = true

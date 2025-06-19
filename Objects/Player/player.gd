@@ -5,7 +5,7 @@ const MOUSE_SENS = 0.3
 var HP = 50
 var hp
 var gold = 0
-var sentries = 2
+var sentries = 1
 var is_shopping = false
 ## Imports
 @onready var head: Node3D = $Head
@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	lbl_treasure_hp.text = "Treasure Left: " + str(world.treasure.hp)
 	lbl_sentries.text = "Sentries: " + str(sentries)
 	lbl_timer.text = "Time: " + str(int(controller.wave_timer))
-	lbl_wave_duration.text = "Wave Duration: " + str(controller.wave1_duration)
+	lbl_wave_duration.text = "Wave Duration: " + str(int(controller.wave1_duration))
 	lbl_hp.text = "HP: " + str(hp)
 	if global_position.y < -15:
 		die()

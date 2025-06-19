@@ -18,7 +18,6 @@ func _input(event: InputEvent) -> void:
 			if collider.is_in_group("Sentries"):
 				parent.controller.fsm_menus.set_state(parent.controller.fsm_menus.states.sentrying)
 				looked_at_sentry = collider
-
 func _ready() -> void:
 	add_state("idle")
 	add_state("attack")

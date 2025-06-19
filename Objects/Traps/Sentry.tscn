@@ -64,7 +64,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56259, 0)
 shape = SubResource("CylinderShape3D_tr3xy")
 
 [node name="lblHP" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.00122, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.924031, 0)
 billboard = 1
 text = "HP:"
 
@@ -82,6 +82,13 @@ one_shot = true
 transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 12, 0)
 layers = 4
 mesh = SubResource("PlaneMesh_gp4nq")
+
+[node name="lblInteract" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24139, 0)
+visible = false
+billboard = 1
+render_priority = 3
+text = "Press \"E\" to interact."
 
 [connection signal="body_entered" from="areaDetect" to="." method="_on_area_detect_body_entered"]
 [connection signal="body_exited" from="areaDetect" to="." method="_on_area_detect_body_exited"]

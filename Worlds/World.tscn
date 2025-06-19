@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://ciodnarhsmkqb"]
+[gd_scene load_steps=66 format=3 uid="uid://ciodnarhsmkqb"]
 
 [ext_resource type="PackedScene" uid="uid://burhgv5vbo70e" path="res://Objects/Player/Player.tscn" id="1_osawv"]
 [ext_resource type="Script" uid="uid://b7m38qr2wjq60" path="res://Worlds/world.gd" id="1_ywvb4"]
@@ -65,6 +65,24 @@ time_stamp = 220.0
 enemy_scene = ExtResource("14_473q8")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
+[sub_resource type="Resource" id="Resource_pmfxq"]
+script = ExtResource("8_4reng")
+time_stamp = 223.0
+enemy_scene = ExtResource("5_fc1d8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_5jl6u"]
+script = ExtResource("8_4reng")
+time_stamp = 230.0
+enemy_scene = ExtResource("11_sp2ln")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_bpymw"]
+script = ExtResource("8_4reng")
+time_stamp = 235.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
 [sub_resource type="Resource" id="Resource_esbd5"]
 script = ExtResource("8_4reng")
 time_stamp = 16.0
@@ -87,6 +105,30 @@ metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 script = ExtResource("8_4reng")
 time_stamp = 133.0
 enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_nhexm"]
+script = ExtResource("8_4reng")
+time_stamp = 233.0
+enemy_scene = ExtResource("11_sp2ln")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_o7jmi"]
+script = ExtResource("8_4reng")
+time_stamp = 236.0
+enemy_scene = ExtResource("11_sp2ln")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_ah5wr"]
+script = ExtResource("8_4reng")
+time_stamp = 240.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_nlfa7"]
+script = ExtResource("8_4reng")
+time_stamp = 246.0
+enemy_scene = ExtResource("5_fc1d8")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [sub_resource type="Resource" id="Resource_sp2ln"]
@@ -143,6 +185,30 @@ time_stamp = 134.0
 enemy_scene = ExtResource("5_fc1d8")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
+[sub_resource type="Resource" id="Resource_ynj6q"]
+script = ExtResource("8_4reng")
+time_stamp = 225.0
+enemy_scene = ExtResource("14_473q8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_xyvvj"]
+script = ExtResource("8_4reng")
+time_stamp = 240.0
+enemy_scene = ExtResource("14_473q8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_hjbb2"]
+script = ExtResource("8_4reng")
+time_stamp = 243.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_6bsna"]
+script = ExtResource("8_4reng")
+time_stamp = 245.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
 [sub_resource type="Resource" id="Resource_l8vuk"]
 script = ExtResource("8_4reng")
 time_stamp = 82.0
@@ -185,6 +251,24 @@ time_stamp = 192.0
 enemy_scene = ExtResource("4_p83nl")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
+[sub_resource type="Resource" id="Resource_dp67v"]
+script = ExtResource("8_4reng")
+time_stamp = 240.0
+enemy_scene = ExtResource("6_fc1d8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_tdktv"]
+script = ExtResource("8_4reng")
+time_stamp = 241.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_s1e4k"]
+script = ExtResource("8_4reng")
+time_stamp = 243.0
+enemy_scene = ExtResource("4_p83nl")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
 [sub_resource type="Resource" id="Resource_y5ph0"]
 script = ExtResource("8_4reng")
 time_stamp = 110.0
@@ -219,6 +303,12 @@ metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 script = ExtResource("8_4reng")
 time_stamp = 178.0
 enemy_scene = ExtResource("5_fc1d8")
+metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
+
+[sub_resource type="Resource" id="Resource_x2woy"]
+script = ExtResource("8_4reng")
+time_stamp = 240.0
+enemy_scene = ExtResource("6_fc1d8")
 metadata/_custom_type_script = "uid://bwnbqkplgi5qi"
 
 [sub_resource type="Environment" id="Environment_7yxei"]
@@ -268,23 +358,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.86594, -0.0499997, 2.59433)
 
 [node name="Spawner" parent="Spawners" instance=ExtResource("7_fc1d8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7455, 5.95, 67.038)
-spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_473q8"), SubResource("Resource_7yxei"), SubResource("Resource_lqu5m"), SubResource("Resource_wa8bn"), SubResource("Resource_yk4s5"), SubResource("Resource_31gnq"), SubResource("Resource_ak3ho")])
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_473q8"), SubResource("Resource_7yxei"), SubResource("Resource_lqu5m"), SubResource("Resource_wa8bn"), SubResource("Resource_yk4s5"), SubResource("Resource_31gnq"), SubResource("Resource_ak3ho"), SubResource("Resource_pmfxq"), SubResource("Resource_5jl6u"), SubResource("Resource_bpymw")])
 
 [node name="Spawner2" parent="Spawners" instance=ExtResource("7_fc1d8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.127, 5.95, 53.7303)
-spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_esbd5"), SubResource("Resource_y25ek"), SubResource("Resource_0u1ym"), SubResource("Resource_evpe5")])
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_esbd5"), SubResource("Resource_y25ek"), SubResource("Resource_0u1ym"), SubResource("Resource_evpe5"), SubResource("Resource_nhexm"), SubResource("Resource_o7jmi"), SubResource("Resource_ah5wr"), SubResource("Resource_nlfa7")])
 
 [node name="Spawner3" parent="Spawners" instance=ExtResource("7_fc1d8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.8247, 8, 14.0185)
-spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_sp2ln"), SubResource("Resource_eqiri"), SubResource("Resource_cecak"), SubResource("Resource_ej401"), SubResource("Resource_4lmcg"), SubResource("Resource_hsp7p"), SubResource("Resource_s35rs"), SubResource("Resource_c2dy0"), SubResource("Resource_fgod7")])
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_sp2ln"), SubResource("Resource_eqiri"), SubResource("Resource_cecak"), SubResource("Resource_ej401"), SubResource("Resource_4lmcg"), SubResource("Resource_hsp7p"), SubResource("Resource_s35rs"), SubResource("Resource_c2dy0"), SubResource("Resource_fgod7"), SubResource("Resource_ynj6q"), SubResource("Resource_xyvvj"), SubResource("Resource_hjbb2"), SubResource("Resource_6bsna")])
 
 [node name="Spawner4" parent="Spawners" instance=ExtResource("7_fc1d8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.8247, 8, -1.24723)
-spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_l8vuk"), SubResource("Resource_k14ib"), SubResource("Resource_fnk6d"), SubResource("Resource_i42wk"), SubResource("Resource_wy3an"), SubResource("Resource_6dj6m"), SubResource("Resource_43v6s")])
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_l8vuk"), SubResource("Resource_k14ib"), SubResource("Resource_fnk6d"), SubResource("Resource_i42wk"), SubResource("Resource_wy3an"), SubResource("Resource_6dj6m"), SubResource("Resource_43v6s"), SubResource("Resource_dp67v"), SubResource("Resource_tdktv"), SubResource("Resource_s1e4k")])
 
 [node name="Spawner5" parent="Spawners" instance=ExtResource("7_fc1d8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.9059, 4, -59.9557)
-spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_y5ph0"), SubResource("Resource_ugsjw"), SubResource("Resource_61rgm"), SubResource("Resource_1f33w"), SubResource("Resource_kbdpk"), SubResource("Resource_xodbj")])
+spawn_timeline = Array[ExtResource("8_4reng")]([SubResource("Resource_y5ph0"), SubResource("Resource_ugsjw"), SubResource("Resource_61rgm"), SubResource("Resource_1f33w"), SubResource("Resource_kbdpk"), SubResource("Resource_xodbj"), SubResource("Resource_x2woy")])
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
 anchors_preset = 2

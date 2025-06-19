@@ -17,7 +17,7 @@ albedo_color = Color(1, 0, 0, 1)
 material = SubResource("StandardMaterial3D_ncpdt")
 
 [node name="GiantKnight" instance=ExtResource("1_ncpdt")]
-HP = 150
+HP = 200
 SPEED = 3
 damage_dealt = 10
 knockback_strength = 30
