@@ -62,3 +62,8 @@ func view_basic_menu(menu):
 	
 func _on_btn_back_pressed() -> void:
 	set_state(states.normal)
+
+
+func _on_btn_continue_pressed() -> void:
+	set_state(states.normal)
+	pass # Replace with function body.

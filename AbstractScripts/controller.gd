@@ -46,5 +46,3 @@ func _process(delta: float) -> void:
 
 func _on_btn_restart_pressed() -> void:
 	get_tree().reload_current_scene()
-	
-	pass # Replace with function body.
